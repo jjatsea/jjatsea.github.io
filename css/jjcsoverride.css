@@ -999,8 +999,11 @@ body:has(#hdwTopDiv) {
 #hdwTopDiv div.hdwListing img.vendor {
     grid-area: logo;
     float: none;
-    width: 80px;
+    width: auto;
     height: auto;
+    max-width: 80px;
+    max-height: 44px; /* tall logos (e.g. Explora) would make that card taller */
+    object-fit: contain;
 }
 
 #hdwTopDiv div.hdwListing > div {
@@ -1042,6 +1045,33 @@ body:has(#hdwTopDiv) {
 #hdwTopDiv div.hdwListing a:focus-visible::after {
     outline: 2px solid #1640d6;
     outline-offset: 2px;
+}
+
+/* Two fixed lines: deal title, then "ship • date". Each line is one row (long
+   text gets an ellipsis) so every card is the same height — the jjatsea.com
+   iframe height is calculated from the number of deals. */
+#hdwTopDiv div.hdwListing a {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+    margin-bottom: 2px;
+}
+
+#hdwTopDiv div.hdwListing > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* CB prefixes the ship with " • "; it starts the second line, so tuck the bullet
+   out of view with a negative indent inside a clipped box */
+#hdwTopDiv div.hdwListing span.ship {
+    display: inline-block;
+    vertical-align: top;
+    text-indent: -0.78em;
+    overflow: hidden;
 }
 
 #hdwTopDiv div.hdwListing span.date {
