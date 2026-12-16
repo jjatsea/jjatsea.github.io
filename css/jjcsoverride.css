@@ -81,7 +81,7 @@ main {
  select {
     color: black;
     background: white;
-    border-radius: 0;
+    border-radius: var(--radius-card);
     display: inline-block;
     font: inherit;
     line-height: 1.5em;
@@ -121,12 +121,12 @@ main {
 
 /*------------Other Commom Classes ---------------*/
 /* Button classes */
-/* Corner system (matches jjatsea.com): buttons & form fields square,
-   cards/panels --radius-card, spinners stay round. */
+/* Corner system (matches jjatsea.com): one light radius for buttons,
+   form fields, cards and panels; spinners stay round. */
 :root { --radius-card: 4px; }
 button, input[type="submit"], input[type="button"], input[type="text"],
 input[type="email"], input[type="tel"], input[type="number"], textarea, select {
-    border-radius: 0;
+    border-radius: var(--radius-card);
 }
 
 button{
@@ -160,7 +160,7 @@ button{
      font-size: 14px;
      color: white;
      border:none;
-     border-radius: 0;
+     border-radius: var(--radius-card);
 }
  button.zzSlider span{
      float:right;
@@ -1143,16 +1143,6 @@ h1, h2, h3, h4 { color: var(--Brand-Primary); }
 a:hover { color: var(--Brand-Secondary); }
 a#cdSeeAllRates, #cdItinInfo a { color: var(--Brand-Secondary); }
 
-/* Page title bar continues the navy site header instead of a bright blue band */
-.zzPageTitle,
-#crTopDiv .zzPageTitle {
-    background-color: var(--Brand-Primary);
-    border-top: 1px solid rgba(255,255,255,0.12);
-}
-
-/* Itinerary day column */
-#cdItinInfo td.day, td.day { background-color: var(--Brand-Primary) !important; }
-
 /* Result cards: hairline + short shadow like the site's cards */
 .crCruiseListing {
     border: 1px solid rgba(0,27,121,0.10);
@@ -1161,29 +1151,32 @@ a#cdSeeAllRates, #cdItinInfo a { color: var(--Brand-Secondary); }
 div.crPrices { background-color: var(--Surface); }
 
 /* Featured (promoted) listings: no yellow box / blue border / orange ribbon —
-   white card with a pink outline and a navy "Featured" tag */
+   a normal card marked only by the "Featured" tag on its top edge */
 .crCruiseListing.featured {
     background-color: #fff !important;
-    border-color: var(--Brand-Accent) !important;
-    box-shadow: 0 0 0 1px var(--Brand-Accent), 0 4px 12px rgba(0,27,121,0.08);
+    border-color: rgba(0,27,121,0.10) !important;
 }
 .crCruiseListing.featured { position: relative; }
 .crCruiseListing.featured .crShipImage img.new { display: none !important; }
-/* tag sits on the card's top-left corner (on phones CB hides the ship photo,
-   so a tag on the photo would cover the cruise line logo) */
+/* tag straddles the card's top edge, like a label on a folder tab (not on
+   the photo: on phones CB hides the photo and it would cover the logo) */
+.crCruiseListing.featured { margin-top: 22px !important; }
 .crCruiseListing.featured::before {
     content: "Featured";
     position: absolute;
-    top: -1px;
-    left: -1px;
+    top: 0;
+    left: 20px;
+    transform: translateY(-50%);
     z-index: 2;
     background: var(--Brand-Primary);
     color: #fff;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 900;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
+    line-height: 1;
     text-transform: uppercase;
-    padding: 5px 10px;
+    padding: 6px 10px;
+    border-radius: var(--radius-card);
 }
 
 /* Sale "was" prices: keep CB's strike line, drop the yellow/red highlight */
@@ -1280,9 +1273,6 @@ div.pmCreditCardForm .required {
 .crListingIcons a.special { border: 1px solid var(--Brand-Primary) !important; }
 .crListingIcons a.gratuities { background-color: var(--Brand-Primary) !important; color: #fff !important; }
 
-/* Mobile "Cruise Search" toggle bar: navy like the title bar */
-button.zzSlider { background-color: var(--Brand-Primary) !important; }
-
 /* Error states in brand pink instead of stock red */
 #cdTopDiv section.error { border-color: var(--Brand-Tertiary) !important; }
 #cdTopDiv select.error { background-color: var(--Tint-Pink) !important; }
@@ -1293,8 +1283,37 @@ button.zzSlider { background-color: var(--Brand-Primary) !important; }
 
 /* Corner system for the branded pop-ups and badges above */
 .ui-dialog { border-radius: var(--radius-card) !important; overflow: hidden; }
-.ui-dialog .ui-dialog-titlebar,
+.ui-dialog .ui-dialog-titlebar { border-radius: 0 !important; }
 .ui-dialog .ui-dialog-buttonpane .ui-button,
 .crListingIcons a.special,
-.crListingIcons a.gratuities { border-radius: 0 !important; }
+.crListingIcons a.gratuities { border-radius: var(--radius-card) !important; }
+
+/* Left search panel: same fields as the site's search bar — pale blue-gray
+   panel, white fields with a light border, navy chevrons, navy checkboxes */
+.lfTopDiv > form { background-color: var(--Surface); }
+.lfTopDiv .zzHighlightText, .lfTopDiv h2, .lfTopDiv h3 { color: var(--Brand-Primary); }
+.lfTopDiv > form select,
+.lfTopDiv > form input[type=text] {
+    color: var(--Text);
+    background-color: #fff;
+    border: 1px solid var(--Border);
+    border-radius: var(--radius-card);
+    box-shadow: none;
+    box-sizing: border-box;
+}
+.lfTopDiv > form input[type=text] { width: 96%; }
+.lfTopDiv > form select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--Brand-Primary) 50%),
+                      linear-gradient(135deg, var(--Brand-Primary) 50%, transparent 50%),
+                      linear-gradient(to right, var(--Border), var(--Border));
+}
+.lfTopDiv > form select:hover,
+.lfTopDiv > form input[type=text]:hover { border-color: #b9c4e6; }
+.lfTopDiv > form select:focus,
+.lfTopDiv > form input[type=text]:focus {
+    outline: none;
+    border-color: var(--Brand-Secondary);
+    box-shadow: 0 0 0 3px rgba(22,64,214,0.12);
+}
+.lfTopDiv input[type=checkbox] { accent-color: var(--Brand-Primary); }
 
