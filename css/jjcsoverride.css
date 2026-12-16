@@ -1740,3 +1740,11 @@ select:focus {
     .lfButtonBox > div:nth-child(n+2) { display: inline-block !important; margin: 4px 20px 4px 0 !important; }
     .lfButtonBox button.zwSearchButton { width: 100% !important; }
 }
+
+/* Header iframe was inline (leaving a text-baseline gap under it), which CB
+   papered over with a -22px pull-up on wide screens and an 8px push-down on
+   narrow ones → white gap when the window is small. Block iframe + no offset
+   = flush at every width. */
+iframe.zzCustHdrFrame, iframe.zzCustFtrFrame { display: block; }
+.zzTopDiv > .zzPageTitle,
+#crTopDiv .zzPageTitle { margin-top: 0 !important; }
