@@ -4,51 +4,24 @@
 /* Last Updated 08/25/22 TSM */
 /* ----- General Style Rules (applying to all pages) ------ */
 
+/* Avenir from jjatsea.com — the same files the site uses. (The old
+   divhunt.com copies blocked 3 of 6 files cross-site, so most CB text fell
+   back to Times/Verdana/Arial.) */
 @font-face {
     font-family: 'Avenir';
-    src: url('https://global.divhunt.com/b1abb878e2529cb5cb4450139844155d_27912.otf') format('opentype');
+    src: url('https://jjatsea.com/fonts/Avenir-Roman.woff') format('woff'),
+         url('https://jjatsea.com/fonts/AvenirLTStd-Roman.otf') format('opentype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Avenir';
+    src: url('https://jjatsea.com/fonts/Avenir-Black.woff') format('woff'),
+         url('https://jjatsea.com/fonts/AvenirLTStd-Black.otf') format('opentype');
     font-style: normal;
     font-weight: 900;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Avenir';
-    src: url('https://global.divhunt.com/b1d7c6e085a31e9f5e4745c9aef6eb4b_27176.otf') format('opentype');
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Avenir';
-    src: url('https://global.divhunt.com/ecb0c2ae369ba2a89d9a1ec2a1b3187b_27444.otf') format('opentype');
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Avenir';
-    src: url('https://global.divhunt.com/969df74ccb5d459886c5f2e01ca5a40b_46112.woff') format('woff');
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Avenir';
-    src: url('https://global.divhunt.com/9aef078fc98c67ed18dac59af49b038c_41284.woff') format('woff');
-    font-style: normal;
-    font-weight: 900;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Avenir';
-    src: url('https://global.divhunt.com/efae24f155a6264f95506876e0b78b87_63792.woff') format('woff');
-    font-style: normal;
-    font-weight: 400;
     font-display: swap;
 }
 
@@ -1127,3 +1100,186 @@ body:has(#hdwTopDiv) {
         margin-top: 10px;
     }
 }
+
+
+/* =====================================================================
+   Brand consistency with jjatsea.com
+   CruiseBase's base templates (template14/template1) bring their own fonts
+   (Verdana/Arial/Helvetica/Lucida per widget), yellow highlights and stock
+   blues. These rules bring every page in line with the site's palette and
+   type. !important is used only where the base template's selectors are
+   more specific than ours.
+   ===================================================================== */
+:root {
+    --Brand-Primary: #001b79;
+    --Brand-Secondary: #1640d6;
+    --Brand-Tertiary: #ed5ab3;
+    --Brand-Accent: #ff90c2;
+    --Text: rgba(35,37,54,1.00);
+    --Text-Light: rgba(109,110,118,1.00);
+    --Surface: #f4f7fa;
+    --Border: #dde3f5;
+    --Tint-Navy: #eef2fb;   /* selected / hover rows */
+    --Tint-Pink: #fff0f7;   /* required fields, notices */
+}
+
+/* One typeface everywhere */
+body, body * {
+    font-family: 'Avenir', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+body {
+    color: var(--Text);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { color: var(--Brand-Primary); }
+a:hover { color: var(--Brand-Secondary); }
+a#cdSeeAllRates, #cdItinInfo a { color: var(--Brand-Secondary); }
+
+/* Page title bar continues the navy site header instead of a bright blue band */
+.zzPageTitle,
+#crTopDiv .zzPageTitle {
+    background-color: var(--Brand-Primary);
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Itinerary day column */
+#cdItinInfo td.day, td.day { background-color: var(--Brand-Primary) !important; }
+
+/* Result cards: hairline + short shadow like the site's cards */
+.crCruiseListing {
+    border: 1px solid rgba(0,27,121,0.10);
+    box-shadow: 0 1px 2px rgba(0,27,121,0.06), 0 4px 12px rgba(0,27,121,0.06);
+}
+div.crPrices { background-color: var(--Surface); }
+
+/* Featured (promoted) listings: no yellow box / blue border / orange ribbon —
+   white card with a pink outline and a navy "Featured" tag */
+.crCruiseListing.featured {
+    background-color: #fff !important;
+    border-color: var(--Brand-Accent) !important;
+    box-shadow: 0 0 0 1px var(--Brand-Accent), 0 4px 12px rgba(0,27,121,0.08);
+}
+.crCruiseListing.featured { position: relative; }
+.crCruiseListing.featured .crShipImage img.new { display: none !important; }
+/* tag sits on the card's top-left corner (on phones CB hides the ship photo,
+   so a tag on the photo would cover the cruise line logo) */
+.crCruiseListing.featured::before {
+    content: "Featured";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    z-index: 2;
+    background: var(--Brand-Primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+}
+
+/* Sale "was" prices: keep CB's strike line, drop the yellow/red highlight */
+div.crPrices span.priceWasAmount,
+div.crPrices span.priceWasAmount span.currencyCode,
+#cdItinInfo div.rates span.priceWas,
+#cdItinInfo div.rates span.priceWas span.currencyCode,
+#cdSailingRates div.category span.priceWas,
+#cdSailingRates div.category span.priceWas span.currencyCode {
+    background: transparent !important;
+    color: var(--Text-Light) !important;
+}
+
+/* Selected sailing / hovered rows: light navy tint instead of yellow or bright blue */
+#cdSailingRates div.row.selected,
+#cdItinDetails div.mouseover,
+#cdpItineraryTable div.mouseover,
+#cipItinDetails div.mouseover,
+table#psPriceMatrix td.price:hover {
+    background-color: var(--Tint-Navy) !important;
+}
+
+/* Required fields (booking steps, residency dropdown): light pink tint, not yellow */
+#cdTopDiv select.required,
+select.required,
+div.required select,
+div.required input,
+.required input,
+div.pmCreditCardForm .required {
+    background-color: var(--Tint-Pink) !important;
+}
+
+/* Notices and panels that were yellow/cream */
+.crSMsgs div.warning,
+#pmWarningBox {
+    background-color: var(--Tint-Pink) !important;
+    border-left: 3px solid var(--Brand-Tertiary);
+}
+#psTitleBlock,
+.lfPpaxOvly,
+#pmStatementNote, #tyStatementNote, #coStatementNote,
+#coStatementPayments div.amount,
+.cellData.statementExtended {
+    background-color: var(--Surface) !important;
+    opacity: 1;
+}
+#sopTopDiv > h1 {
+    background-color: var(--Brand-Primary) !important;
+    color: #fff;
+}
+
+/* Pop-up messages (jQuery UI dialogs, e.g. "Please select your residency") */
+.ui-widget-overlay {
+    background: rgba(0,27,121,0.35) !important;
+    opacity: 1 !important;
+}
+.ui-dialog {
+    background: #fff !important;
+    border: 1px solid var(--Border) !important;
+    padding: 0 !important;
+    box-shadow: 0 10px 30px rgba(0,27,121,0.18);
+}
+.ui-dialog .ui-dialog-titlebar {
+    background: var(--Brand-Primary) !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 12px 16px !important;
+}
+.ui-dialog .ui-dialog-title { color: #fff !important; font-weight: 900; }
+.ui-dialog .ui-dialog-content { color: var(--Text) !important; padding: 18px 20px !important; }
+.ui-dialog .ui-dialog-content h1,
+.ui-dialog .ui-dialog-content h2 { color: var(--Brand-Primary) !important; }
+.ui-dialog .ui-dialog-buttonpane {
+    background: #fff !important;
+    border-top: 1px solid var(--Border) !important;
+    margin: 0 !important;
+}
+.ui-dialog .ui-dialog-buttonpane .ui-button {
+    background: var(--Brand-Accent) !important;
+    color: var(--Brand-Primary) !important;
+    border: none !important;
+    font-weight: 900;
+    padding: 8px 26px !important;
+}
+.ui-dialog .ui-dialog-buttonpane .ui-button:hover { background: var(--Brand-Tertiary) !important; color: #fff !important; }
+
+/* Listing badges (shown on phones): "Special Bonus" was mustard yellow,
+   "Gratuities" stock blue */
+.crListingIcons a.special,
+.crListingIcons a.special div {
+    background-color: #fff !important;
+    color: var(--Brand-Primary) !important;
+}
+.crListingIcons a.special { border: 1px solid var(--Brand-Primary) !important; }
+.crListingIcons a.gratuities { background-color: var(--Brand-Primary) !important; color: #fff !important; }
+
+/* Mobile "Cruise Search" toggle bar: navy like the title bar */
+button.zzSlider { background-color: var(--Brand-Primary) !important; }
+
+/* Error states in brand pink instead of stock red */
+#cdTopDiv section.error { border-color: var(--Brand-Tertiary) !important; }
+#cdTopDiv select.error { background-color: var(--Tint-Pink) !important; }
+.crSMsgs div.error {
+    color: var(--Brand-Primary) !important;
+    background-color: var(--Tint-Pink) !important;
+}
+
