@@ -81,7 +81,7 @@ main {
  select {
     color: black;
     background: white;
-    border-radius: 4px;
+    border-radius: 0;
     display: inline-block;
     font: inherit;
     line-height: 1.5em;
@@ -121,6 +121,14 @@ main {
 
 /*------------Other Commom Classes ---------------*/
 /* Button classes */
+/* Corner system (matches jjatsea.com): buttons & form fields square,
+   cards/panels --radius-card, spinners stay round. */
+:root { --radius-card: 4px; }
+button, input[type="submit"], input[type="button"], input[type="text"],
+input[type="email"], input[type="tel"], input[type="number"], textarea, select {
+    border-radius: 0;
+}
+
 button{
     color: var(--Brand-Primary);
     padding: 5px 20px 5px 20px;
@@ -152,7 +160,7 @@ button{
      font-size: 14px;
      color: white;
      border:none;
-     border-radius:5px;
+     border-radius: 0;
 }
  button.zzSlider span{
      float:right;
@@ -412,7 +420,7 @@ div.crPaging a.right{
     margin-bottom:30px;
     padding:20px;
     border:solid 1px #000066;
-    border-radius: 3px;
+    border-radius: var(--radius-card);
     min-height:153px;
     background-color: #fff;
     /*! border-radius: 8px; */
@@ -487,7 +495,7 @@ div.crPrices>div.label{
 
 #cdItinInfo div.rates{
     background-color:#f6f6f7;
-    border-radius:5px;
+    border-radius: var(--radius-card);
     border: #f6f6f7;
 }
 
@@ -508,7 +516,7 @@ h2.cdEmailFriend span {
     flex-wrap: wrap;
     justify-content: space-between;
     background-color: #f6f6f7; */
-    border-radius: 8px; 
+    border-radius: var(--radius-card); 
     border: solid 2px #f6f6f7;
 
 }
@@ -622,8 +630,8 @@ div.cdResidencyGroup select {width: 90%; margin-left: auto;}
     border:solid 2px #f6f6f7;
     border-bottom:0;
     cursor:pointer;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+    border-top-left-radius: var(--radius-card);
+    border-top-right-radius: var(--radius-card);
     color:#0c214d;
 }
 
@@ -642,7 +650,7 @@ div.cdResidencyGroup select {width: 90%; margin-left: auto;}
 #cdTabArea div.tab{
     background-color:#f6f6f7;
     border:solid 2px #f6f6f7;
-    border-radius: 8px;
+    border-radius: var(--radius-card);
     border-top-left-radius: 0px;
     overflow:hidden;
 }
@@ -770,7 +778,7 @@ div.zzBookingSummary div.box{
     padding: 20px;
     margin-bottom: 10px;
     overflow:hidden;
-    border-radius: 8px;
+    border-radius: var(--radius-card);
     /* border: solid 2px #0071a64d; */
 }
 div.zzBookingSummary h2{
@@ -960,7 +968,7 @@ body:has(#hdwTopDiv) {
     overflow: visible;
     background: #ffffff;
     border: 1px solid rgba(109,110,118,0.30);
-    border-radius: 8px;
+    border-radius: var(--radius-card);
     transition: all 0.2s linear;
 }
 
@@ -1004,7 +1012,7 @@ body:has(#hdwTopDiv) {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 8px;
+    border-radius: var(--radius-card);
 }
 
 #hdwTopDiv div.hdwListing:hover a {
@@ -1282,4 +1290,11 @@ button.zzSlider { background-color: var(--Brand-Primary) !important; }
     color: var(--Brand-Primary) !important;
     background-color: var(--Tint-Pink) !important;
 }
+
+/* Corner system for the branded pop-ups and badges above */
+.ui-dialog { border-radius: var(--radius-card) !important; overflow: hidden; }
+.ui-dialog .ui-dialog-titlebar,
+.ui-dialog .ui-dialog-buttonpane .ui-button,
+.crListingIcons a.special,
+.crListingIcons a.gratuities { border-radius: 0 !important; }
 
