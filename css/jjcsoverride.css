@@ -1419,3 +1419,27 @@ div.pmCreditCardForm .required {
     /* panel is full width on phones/tablets: open the pop-up below the heading */
     .lfBestDealBox div.overlay { left: 0; right: 0; top: 32px; width: auto; }
 }
+
+/* "New Ship" ribbon: CB's orange diagonal image replaced by the same edge tag
+   as "Featured", in brand pink so the two read as different labels. A listing
+   that is both shows the tags side by side. */
+.crCruiseListing .crShipImage img.new[src*="new-ship"] { display: none !important; }
+.crCruiseListing:has(img.new[src*="new-ship"]) { position: relative; margin-top: 22px !important; }
+.crCruiseListing:has(img.new[src*="new-ship"])::after {
+    content: "New Ship";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: var(--Brand-Accent);
+    color: var(--Brand-Primary);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: var(--radius-card);
+}
+.crCruiseListing.featured:has(img.new[src*="new-ship"])::after { left: 108px; }
