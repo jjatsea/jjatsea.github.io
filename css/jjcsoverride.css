@@ -1443,3 +1443,44 @@ div.pmCreditCardForm .required {
     border-radius: var(--radius-card);
 }
 .crCruiseListing.featured:has(img.new[src*="new-ship"])::after { left: 108px; }
+
+/* Cruise details: CB pops the route map out of the page on hover (absolute,
+   natural size — only 400px vs 300px shown), which makes everything below it
+   jump. Keep it in place. */
+#cdItinInfo img.map:hover { position: static; width: 100%; }
+
+/* "Book Now" tab (shown once another tab is open): CB orange → the site's
+   primary button (pink, navy text; hover as .btn-primary on jjatsea.com) */
+#cdTabArea > ul li.bookNow {
+    background-color: var(--Brand-Accent) !important;
+    color: var(--Brand-Primary) !important;
+    border-color: var(--Brand-Accent) !important;
+    font-weight: 900;
+    transition: background-color .2s, color .2s;
+}
+#cdTabArea > ul li.bookNow:hover {
+    background-color: var(--Brand-Secondary) !important;
+    border-color: var(--Brand-Secondary) !important;
+    color: var(--Brand-Accent) !important;
+}
+/* Tabs as a real row (they were inline text, so "Book Now" broke across two
+   lines when the row ran out of room); Book Now sits at the right end */
+@media only screen and (min-width: 1024px) {
+    #cdTabArea > ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 6px;
+    }
+    #cdTabArea > ul li {
+        display: block;
+        margin: 0;
+        padding: 10px 16px;
+        white-space: nowrap;
+    }
+    #cdTabArea > ul li.bookNow { margin-left: auto; }
+}
+@media only screen and (min-width: 1024px) and (max-width: 1199px) {
+    #cdTabArea > ul { gap: 4px; }
+    #cdTabArea > ul li { padding: 10px 8px; font-size: 12px; }
+}
