@@ -1748,3 +1748,60 @@ select:focus {
 iframe.zzCustHdrFrame, iframe.zzCustFtrFrame { display: block; }
 .zzTopDiv > .zzPageTitle,
 #crTopDiv .zzPageTitle { margin-top: 0 !important; }
+
+/* Search rows, round 3: shorter rows, and the whole row is the field — the
+   dropdown covers the row (label shows through), so the chevron centres on
+   the row, not on the value line, and clicking the label opens it too */
+.lfSelectCriteria > div[class^="lf"],
+.lfResidency, .lfPromoCode {
+    min-height: 50px;
+    padding: 7px 14px 0 !important;
+}
+.lfSelectCriteria > div[class^="lf"]::before,
+.lfTopDiv .lfResidency label,
+.lfTopDiv .lfPromoCode label { pointer-events: none; }
+.lfTopDiv > form .lfSelectCriteria select,
+.lfTopDiv > form .lfResidency select,
+.lfTopDiv > form .lfPromoCode input[type=text] {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 23px 36px 5px 14px !important;
+    background-position: right 14px center !important;
+    font-size: 14px !important;
+    cursor: pointer;
+}
+.lfTopDiv > form .lfPromoCode input[type=text] { cursor: text; padding-right: 14px !important; }
+.lfTopDiv .lfResidency label, .lfTopDiv .lfPromoCode label { position: static; }
+.lfSelectCriteria > div[class^="lf"]::before { position: relative; z-index: 0; }
+
+/* Itinerary table, round 2: clear columns — Day | weekday + date | port
+   with arrive/depart side by side underneath; sea days muted */
+#cdItinDetails table { table-layout: auto; }
+#cdItinDetails tr.top td { vertical-align: bottom; }
+#cdItinDetails tr.bot td { vertical-align: top; }
+#cdItinDetails tr.top td:nth-child(2) {        /* weekday */
+    width: 40px;
+    padding-right: 0;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--Text-Light);
+}
+#cdItinDetails tr.top td:nth-child(3) {        /* date */
+    width: 72px;
+    color: var(--Text);
+    white-space: nowrap;
+}
+#cdItinDetails tr.top td.port { font-size: 15px; }
+#cdItinDetails tr.bot td { font-size: 13px; white-space: nowrap; }
+#cdItinDetails tr.bot td:nth-child(3) { width: 130px; }   /* arrive, then depart right after it */
+#cdItinDetails td.port:not(:has(a)) {           /* "Cruising" days */
+    color: var(--Text-Light) !important;
+    font-weight: 400;
+    font-style: italic;
+}
+#cdItinDetails tr.top td.day { vertical-align: middle; }
