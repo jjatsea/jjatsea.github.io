@@ -1317,3 +1317,105 @@ div.pmCreditCardForm .required {
 }
 .lfTopDiv input[type=checkbox] { accent-color: var(--Brand-Primary); }
 
+
+/* =====================================================================
+   Page width: line the body up with the header iframe (jjatsea.com/cs/header
+   centres its content in 1200px with 24px side padding). The results-count
+   bar stays full-width via a box-shadow/clip-path bleed.
+   ===================================================================== */
+@media only screen and (min-width: 1024px) {
+    .zzTopDiv {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        box-sizing: border-box;
+    }
+    .zzTopDiv > .zzPageTitle {
+        box-shadow: 0 0 0 100vmax var(--Brand-Secondary);
+        clip-path: inset(0 -100vmax);
+    }
+    /* search panel reads as a card beside the results */
+    #crSearchPanel { margin-top: 20px; }
+    .lfTopDiv > form {
+        border: 1px solid var(--Border);
+        border-radius: var(--radius-card);
+    }
+    /* disclaimer/copyright under the results column, not offset from it */
+    .zzTopDiv > footer { margin-left: 315px !important; max-width: 860px; }
+}
+
+/* Search panel: one alignment (left), one label style */
+.lfTopDiv .lfPaxOptions h3,
+.lfTopDiv .lfResidency label,
+.lfTopDiv .lfPromoCode label {
+    color: var(--Text);
+    font-size: 13px;
+    font-weight: 400;
+}
+.lfTopDiv .lfPaxOptions h3 { margin: 6px 0; }
+.lfPaxOptions div.ckb { margin: 0 16px 6px 0; }
+.lfTopDiv input[type=checkbox] { margin: 0 6px 0 0; vertical-align: -2px; }
+.lfTopDiv .lfResidency select,
+.lfTopDiv .lfPromoCode input { margin-top: 6px; }
+.lfButtonBox { text-align: left; }
+.lfButtonBox > div { margin: 8px 0; }
+.lfButtonBox a.zzHighlightText {
+    color: var(--Brand-Secondary);
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.lfButtonBox a.zzHighlightText:hover { text-decoration: underline; }
+
+/* "Find the best deal" hint: CB's magnifying-glass image replaced by a navy
+   info circle (the image stays — it's what triggers the pop-up — but its
+   picture is pushed out and the icon is drawn as its background) */
+.lfBestDealBox h2 img {
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    padding-left: 18px;
+    margin-left: 8px;
+    vertical-align: -2px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='none' stroke='%23001b79' stroke-width='1.5'/%3E%3Ccircle cx='9' cy='5.4' r='1.1' fill='%23001b79'/%3E%3Crect x='8.1' y='7.6' width='1.8' height='5.6' rx='.9' fill='%23001b79'/%3E%3C/svg%3E") no-repeat center / 18px 18px;
+}
+.lfBestDealBox h2 img:hover { opacity: .7; }
+
+/* Its pop-up: above the results, white card like the site's */
+.lfBestDealBox { position: relative; }
+.lfBestDealBox div.overlay {
+    z-index: 1000;
+    left: calc(100% + 12px);
+    top: 0;
+    width: 340px;
+    padding: 16px 18px;
+    background-color: #fff !important;
+    color: var(--Text);
+    border: 1px solid var(--Border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 10px 30px rgba(0,27,121,0.18);
+}
+.lfBestDealBox > div.overlay h2 { color: var(--Brand-Primary); margin: 0 0 8px; }
+.lfBestDealBox div.overlay p {
+    font-weight: 400 !important;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+.lfBestDealBox div.overlay p::first-line { font-weight: 900; color: var(--Brand-Primary); }
+
+/* Past-passenger cruise line picker: same card treatment */
+.lfPpaxOvly {
+    z-index: 1000;
+    background-color: #fff !important;
+    border: 1px solid var(--Border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 10px 30px rgba(0,27,121,0.18);
+    padding: 8px 10px;
+    color: var(--Text);
+}
+.lfPpaxOvly h4 { color: var(--Brand-Primary); margin: 2px 0 6px; }
+@media only screen and (max-width: 1023px) {
+    /* panel is full width on phones/tablets: open the pop-up below the heading */
+    .lfBestDealBox div.overlay { left: 0; right: 0; top: 32px; width: auto; }
+}
