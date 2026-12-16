@@ -1200,9 +1200,6 @@ table#psPriceMatrix td.price:hover {
 }
 
 /* Required fields (booking steps, residency dropdown): light pink tint, not yellow */
-#cdTopDiv select.required,
-select.required,
-div.required select,
 div.required input,
 .required input,
 div.pmCreditCardForm .required {
@@ -1302,11 +1299,6 @@ div.pmCreditCardForm .required {
     box-sizing: border-box;
 }
 .lfTopDiv > form input[type=text] { width: 96%; }
-.lfTopDiv > form select {
-    background-image: linear-gradient(45deg, transparent 50%, var(--Brand-Primary) 50%),
-                      linear-gradient(135deg, var(--Brand-Primary) 50%, transparent 50%),
-                      linear-gradient(to right, var(--Border), var(--Border));
-}
 .lfTopDiv > form select:hover,
 .lfTopDiv > form input[type=text]:hover { border-color: #b9c4e6; }
 .lfTopDiv > form select:focus,
@@ -1340,8 +1332,6 @@ div.pmCreditCardForm .required {
         border: 1px solid var(--Border);
         border-radius: var(--radius-card);
     }
-    /* disclaimer/copyright under the results column, not offset from it */
-    .zzTopDiv > footer { margin-left: 315px !important; max-width: 860px; }
 }
 
 /* Search panel: one alignment (left), one label style */
@@ -1483,4 +1473,144 @@ div.pmCreditCardForm .required {
 @media only screen and (min-width: 1024px) and (max-width: 1199px) {
     #cdTabArea > ul { gap: 4px; }
     #cdTabArea > ul li { padding: 10px 8px; font-size: 12px; }
+}
+
+/* =====================================================================
+   One dropdown style everywhere (search panel, guest info, residency,
+   booking steps): white, light border, 4px, a single navy chevron
+   centred vertically — no divider line (it sat off-centre)
+   ===================================================================== */
+select,
+.lfTopDiv > form select,
+#cdTopDiv select,
+#cdPaxBox select,
+#cdTopDiv select.required {
+    background-color: #fff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23001b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 12px 8px !important;
+    padding-right: 34px !important;
+    border: 1px solid var(--Border);
+    border-radius: var(--radius-card);
+    color: var(--Text);
+    font-weight: 400;
+    -webkit-appearance: none;
+    appearance: none;
+}
+select:hover { border-color: #b9c4e6; }
+select:focus {
+    outline: none;
+    border-color: var(--Brand-Secondary);
+    box-shadow: 0 0 0 3px rgba(22,64,214,0.12);
+}
+#cdTopDiv select.error { background-color: var(--Tint-Pink) !important; border-color: var(--Brand-Tertiary); }
+
+/* Itinerary (cruise details): white rows with hairlines instead of the
+   grey gradient; day column in the light navy tint with navy text */
+#cdItinDetails table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--Border) !important;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+}
+#cdItinDetails tr.top,
+#cdItinDetails tr.bot {
+    background: #fff !important;
+    background-image: none !important;
+}
+#cdItinDetails td { padding: 3px 10px; color: var(--Text-Light); }
+#cdItinDetails tr.top td { border-top: 1px solid var(--Border) !important; padding-top: 10px; }
+#cdItinDetails tr.bot td { padding-bottom: 10px; }
+#cdItinDetails tbody > tr:first-child td { border-top: none !important; }
+#cdItinDetails td.day {
+    background: var(--Tint-Navy) !important;
+    color: var(--Brand-Primary) !important;
+    font-weight: 900;
+    white-space: nowrap;
+    padding: 0 14px !important;
+    border-right: 1px solid var(--Border);
+}
+#cdItinDetails td.port,
+#cdItinDetails td.port a {
+    color: var(--Brand-Primary) !important;
+    font-weight: 900;
+    text-decoration: none;
+}
+#cdItinDetails td.port a:hover { text-decoration: underline; color: var(--Brand-Secondary) !important; }
+#cdItinDetails td.port span { color: var(--Text-Light); font-weight: 400; }
+
+/* Results header: search summary on its own line, then one row with
+   Sort by on the left and paging on the right */
+#crHeader2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin: 4px 0 6px;
+}
+#crHeader2 h1.crSCriteria {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--Text-Light);
+}
+#crHeader2 .crSortLinks {
+    order: 1;
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+}
+#crHeader2 .crSortLinks span { color: var(--Text); font-weight: 900; margin: 0; padding: 0; }
+#crHeader2 .crSortLinks a,
+.crPaging a {
+    color: var(--Brand-Secondary) !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+#crHeader2 .crSortLinks a { margin: 0; padding: 0; }
+#crHeader2 .crSortLinks a:hover,
+.crPaging a:hover { text-decoration: underline !important; }
+#crHeader2 .crPaging {
+    order: 2;
+    float: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+.crPaging { color: var(--Text-Light); }
+
+/* Footer: the phone line is already in the site footer below; centre the
+   small print */
+.zzCallAssist { display: none !important; }
+.zzTopDiv > footer {
+    clear: both;
+    float: none !important;
+    max-width: 760px !important;
+    margin: 28px auto 12px !important;
+    padding: 0 16px;
+    text-align: center;
+    color: var(--Text-Light);
+    font-size: 12px;
+}
+.zzTopDiv > footer > * { margin: 0 0 6px; padding: 0; width: auto; }
+.zzTopDiv > footer, .zzTopDiv > footer * { font-size: 12px !important; line-height: 1.5; }
+
+/* Itinerary port hint: CB's 🔍 emoji → the same navy info circle as the
+   search panel (the span stays; it's what shows the port note on hover) */
+#cdItinDetails td.port span.icon {
+    display: inline-block;
+    font-size: 0 !important;
+    width: 14px;
+    height: 14px;
+    margin-left: 6px;
+    vertical-align: middle;
+    line-height: 0;
+    padding: 0 !important;
+    margin-top: -3px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='none' stroke='%23001b79' stroke-width='1.5'/%3E%3Ccircle cx='9' cy='5.4' r='1.1' fill='%23001b79'/%3E%3Crect x='8.1' y='7.6' width='1.8' height='5.6' rx='.9' fill='%23001b79'/%3E%3C/svg%3E") no-repeat center / 14px 14px;
 }
