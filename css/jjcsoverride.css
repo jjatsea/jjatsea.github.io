@@ -1614,3 +1614,129 @@ select:focus {
     margin-top: -3px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='none' stroke='%23001b79' stroke-width='1.5'/%3E%3Ccircle cx='9' cy='5.4' r='1.1' fill='%23001b79'/%3E%3Crect x='8.1' y='7.6' width='1.8' height='5.6' rx='.9' fill='%23001b79'/%3E%3C/svg%3E") no-repeat center / 14px 14px;
 }
+
+/* =====================================================================
+   Search panel, round 2 — built like the site's search bar (stacked as on
+   phones): one white card of rows, each with a small uppercase label over
+   the value, hairlines between rows, navy Search button with icon.
+   ===================================================================== */
+.lfSelectCriteria > div[class^="lf"],
+.lfResidency, .lfPromoCode {
+    position: relative;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid var(--Border);
+    margin: 0 !important;
+    padding: 9px 14px 7px;
+}
+/* stack into one card: shared hairlines, rounded only at the outer corners */
+.lfSelectCriteria > div[class^="lf"] + div[class^="lf"] { border-top: none; }
+.lfSelectCriteria > .lfDestination { border-radius: var(--radius-card) var(--radius-card) 0 0; margin-top: 4px !important; }
+.lfSelectCriteria > .lfDate,
+.lfSelectCriteria > .lfDays { width: 50% !important; float: left; }
+.lfSelectCriteria > div.lfDate { border-radius: 0 0 0 var(--radius-card); border-right: none; }
+.lfSelectCriteria > div.lfDays { border-radius: 0 0 var(--radius-card) 0; }
+.lfSelectCriteria > .lfDate::after {   /* divider between month and length */
+    content: ""; position: absolute; right: 0; top: 10px; bottom: 10px;
+    border-right: 1px solid var(--Border);
+}
+.lfResidency, .lfPromoCode { border-radius: var(--radius-card); }
+.lfResidency { margin-top: 12px !important; }
+.lfPromoCode { margin-top: 10px !important; }
+
+/* labels, like WHERE / CRUISE LINE on the site */
+.lfDestination::before { content: "Where"; }
+.lfPort::before        { content: "Port"; }
+.lfCruiseline::before  { content: "Cruise line"; }
+.lfShip::before        { content: "Ship"; }
+.lfDate::before        { content: "Month"; }
+.lfDays::before        { content: "Length"; }
+.lfSelectCriteria > div[class^="lf"]::before,
+.lfTopDiv .lfResidency label,
+.lfTopDiv .lfPromoCode label {
+    display: block;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--Text) !important;
+    line-height: 1.3;
+}
+/* the value: borderless, sentence case, grey like the site's "Any destination" */
+.lfTopDiv > form .lfSelectCriteria select,
+.lfTopDiv > form .lfResidency select,
+.lfTopDiv > form .lfPromoCode input[type=text] {
+    width: 100% !important;
+    margin: 2px 0 0 !important;
+    padding: 2px 22px 2px 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    background-position: right 0 center !important;
+    text-transform: none !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: var(--Text-Light) !important;
+}
+.lfTopDiv > form .lfPromoCode input[type=text] { padding-right: 0 !important; }
+.lfTopDiv > form .lfPromoCode input[type=text]::placeholder { color: var(--Text-Light); }
+.lfTopDiv > form .lfResidency br,
+.lfTopDiv > form .lfPromoCode br { display: none; }
+/* focus ring on the row, not the bare select */
+.lfSelectCriteria > div[class^="lf"]:focus-within,
+.lfResidency:focus-within, .lfPromoCode:focus-within {
+    z-index: 1;
+    box-shadow: 0 0 0 2px var(--Brand-Secondary);
+}
+/* section rules in the brand hairline colour */
+.lfBestDealBox { border-color: var(--Border) !important; margin-top: 14px; padding-top: 10px !important; }
+
+/* Search: navy with a magnifier, like the site's search bar */
+.lfButtonBox button.zwSearchButton {
+    background: var(--Brand-Primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20'/%3E%3C/svg%3E") no-repeat calc(50% - 38px) center / 17px 17px !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 12px 0 12px 22px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0;
+}
+.lfButtonBox button.zwSearchButton:hover { background-color: var(--Brand-Secondary) !important; }
+
+/* Results header as a toolbar card lined up with the panel's top edge */
+@media only screen and (min-width: 1024px) {
+    #crHeader2 {
+        box-sizing: border-box;
+        margin: 20px 0 0 10px !important;
+        width: calc(100% - 15px);
+        padding: 14px 18px;
+        background: var(--Surface);
+        border: 1px solid var(--Border);
+        border-radius: var(--radius-card);
+    }
+    #crHeader2 h1.crSCriteria { font-size: 14px; color: var(--Text); }
+    #crHeader2 + #crCruiseListings, #crCruiseListings { margin-top: 20px !important; }
+}
+
+/* Small print: left-aligned with the site footer's text edge (centred
+   paragraphs read oddly), separated by a hairline */
+@media only screen and (min-width: 1024px) {
+    .zzTopDiv > footer {
+        max-width: none !important;
+        margin: 32px 0 0 !important;
+        padding: 16px 0 20px;
+        text-align: left;
+        border-top: 1px solid var(--Border);
+    }
+}
+.lfSelectCriteria > div.lfDays { border-left: none; }   /* .lfDate::after is the divider */
+@media only screen and (min-width: 1024px) {
+    #crHeader2 { margin-top: 15px !important; }       /* top edge level with the panel */
+}
+@media only screen and (max-width: 1023px) {
+    .lfButtonBox > div { float: none !important; display: block !important; width: auto !important; margin: 8px 0 !important; }
+    .lfButtonBox > div:nth-child(n+2) { display: inline-block !important; margin: 4px 20px 4px 0 !important; }
+    .lfButtonBox button.zwSearchButton { width: 100% !important; }
+}
