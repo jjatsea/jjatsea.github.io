@@ -2529,3 +2529,11 @@ table#psPriceMatrix th.arrow.right img { content: url("data:image/svg+xml,%3Csvg
 /* advanced search: a little air between checkbox and label */
 #asCriteriaMainPanel ul input[type=checkbox] { margin: 0 6px 0 0; vertical-align: -2px; }
 [id|=psTxt].hover, [id|=psTxt].default { fill: var(--Brand-Accent) !important; }
+/* advanced search: space between "Min"/"Max" and their dropdowns, and
+   between the two pairs (same 6px as "From"/"to") */
+@media only screen and (min-width: 600px) {
+    #asLength label select { margin-left: 6px; }
+    #asLength > span + span { margin-left: 12px; }
+}
+#asCriteriaMainPanel section.top label.From, #asCriteriaMainPanel section.top label.to { margin-right: 6px !important; }
+#asSortBy label select { margin-left: 8px; }
