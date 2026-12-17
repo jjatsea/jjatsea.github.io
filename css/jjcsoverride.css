@@ -2196,6 +2196,21 @@ div.zzSpecialOffer div.code { margin-top: 14px; font-size: 11px !important; colo
 .zzTopDiv > footer, .zzTopDiv > footer * { font-size: 11px !important; color: var(--Text-Light) !important; }
 .zzTopDiv > footer a { text-decoration: none; cursor: pointer; }
 @media (hover: hover) { .zzTopDiv > footer a:hover { text-decoration: underline; } }
+/* Same for every booking step's footer: some are <div class="zzFooter"> with
+   ft* classes and a help-text div (Passenger stacked them as big left lines).
+   No trailing dot after the last item. */
+.zzTopDiv > .zzFooter { border-top: none !important; }
+.zzTopDiv > .zzFooter > :is(p, div) { display: inline !important; margin: 0 !important; }
+.zzTopDiv > .zzFooter > :is(p, div):not(:last-child)::after { content: "\00a0\00b7\00a0\200b"; }
+.zzTopDiv > .zzFooter > :is(p, div):last-child::after { content: none !important; }
+.zzTopDiv > .zzFooter br { display: none; }
+.zzTopDiv > .zzFooter :is(.zzCopyrightNotice, .ftCopyrightNotice, .ftDateTime, .zzDateTime) { white-space: nowrap; }
+.zzTopDiv > .zzFooter, .zzTopDiv > .zzFooter * { font-size: 11px !important; color: var(--Text-Light) !important; line-height: 1.6; }
+.zzTopDiv > .zzFooter a { text-decoration: none !important; }
+/* help line in regular weight everywhere (bold on some steps only); footer
+   lines up with the page content on every step */
+.zzTopDiv > .zzFooter > :is(.zzNeedHelp, .ftNeedHelpText) { font-weight: 400 !important; }
+.zzTopDiv > .zzFooter { max-width: 1140px !important; margin: 10px auto !important; padding: 20px !important; box-sizing: border-box; }
 
 /* =====================================================================
    Compare bar (desktop; CB hides compare below 1150px)
