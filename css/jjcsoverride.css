@@ -2019,14 +2019,10 @@ div.crBonusOffers li { margin-bottom: 2px; }
     .crShipImage img.vlogo { margin: 0 0 8px !important; }
 }
 
-/* Phones/tablets: CB hides the real bonus offers and shows a generic
-   "Special Bonus" box that does nothing when tapped. Show the first two
-   offers instead (same label style as "Prices from"); Select stays in
-   CB's mobile action row. */
+/* Phones/tablets: offers stay hidden (CB default; long lists meant a lot
+   of scrolling and Jason finds many redundant). CB's generic "Special
+   Bonus" box is hidden too: it does nothing when tapped. Cards end with
+   the prices and Select; full offers are on the cruise details page. */
 @media only screen and (max-width: 1023px) {
-    div.crBonusOffers { display: block !important; margin: 0 0 4px !important; }
-    div.crBonusOffers .zzSelectButton { display: none !important; }
-    div.crBonusOffers > ul { padding-right: 0 !important; font-size: 13px; }
-    div.crBonusOffers li:nth-child(n+3) { display: none; }
     .crListingIcons a.special { display: none !important; }
 }
