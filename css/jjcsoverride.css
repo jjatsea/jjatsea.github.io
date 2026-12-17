@@ -2548,3 +2548,112 @@ table#psPriceMatrix th.arrow.right img { content: url("data:image/svg+xml,%3Csvg
     background-color: transparent !important;
     background-position: right 14px center !important;
 }
+
+/* =====================================================================
+   Cruise page: guest box + tabs
+   - Guest box is a Surface panel (like the search panel), same 24px gap
+     above and below. Desktop: two columns on the page grid - Guest Info
+     under the map (300px), "best rate" starting exactly where the
+     itinerary table starts (320px). No dividing line.
+   - Headings left-aligned in the panel-heading style; "Is any guest?" and
+     "Special residency rates" as small-caps labels.
+   - 768-1023: still two columns; phones: stacked with a hairline between.
+   - Tabs join the panel below (no gap); the selected tab is the panel's
+     colour, like a folder tab.
+   ===================================================================== */
+#cdItinInfo img.map { border-radius: var(--radius-card); }
+@media only screen and (min-width: 1024px) {
+    #cdItinInfo { padding-bottom: 24px; }
+    #cdItinDetails { margin-bottom: 24px; }
+}
+
+#cdPaxBox {
+    display: grid !important; grid-template-columns: 276px minmax(0, 1fr); column-gap: 20px; row-gap: 20px;
+    margin: 0 0 24px !important; padding: 22px 24px !important;
+    background: var(--Surface) !important; border: 1px solid var(--Border) !important;
+    border-radius: var(--radius-card); font-size: 13px !important; overflow: visible !important;
+}
+#cdPaxBox > div.cdPaxSelect, #cdPaxBox > div.cdBestRate {
+    float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important;
+    border: none !important; flex: none !important; min-width: 0;
+}
+#cdPaxBox h2 {
+    margin: 0 0 12px !important; text-align: left !important;
+    font-size: 17px !important; font-weight: 900 !important; line-height: 1.3; color: var(--Brand-Primary) !important;
+}
+/* Guest Info: label left, number right */
+div.cdPaxSelect div.paxType { display: block !important; }
+div.cdPaxSelect div.paxType > div {
+    display: flex !important; align-items: center; justify-content: space-between;
+    height: auto !important; margin: 0 0 8px !important; color: var(--Text);
+}
+div.cdPaxSelect div.paxType > div > label { line-height: 1.4 !important; }
+div.cdPaxSelect div.paxType select { float: none !important; margin: 0 !important; }
+div.cdAgeRules, div.cdChildAges { text-align: left !important; }
+div.cdAgeRules { margin-top: 12px !important; }
+div.cdAgeRules a { color: var(--Brand-Secondary) !important; text-decoration: none !important; font-weight: 600; }
+@media (hover: hover) { div.cdAgeRules a:hover { text-decoration: underline !important; } }
+
+/* Best rate: intro across, then "Is any guest?" | residency, button right */
+div.cdBestRate {
+    display: grid !important; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; align-items: start;
+}
+div.cdBestRate div.title { grid-column: 1 / -1; float: none !important; width: auto !important; border: none !important; }
+div.cdBestRate p { margin: -4px 0 16px !important; font-size: 13px !important; line-height: 1.5; color: var(--Text-Light); }
+div.cdBestRate div.cdPaxQual { grid-column: 1; float: none !important; display: block !important; margin: 0 !important; }
+div.cdBestRate div.cdPaxQual > div { margin: 0 0 6px; color: var(--Text); }
+div.cdBestRate div.cdPaxQual input[type=checkbox], div.cdBestRate input[type=checkbox] { accent-color: var(--Brand-Primary); margin: 0 6px 0 0; vertical-align: -2px; }
+div.cdBestRate div.cdResidencyGroup, div.cdBestRate div.cdVendorPromo { grid-column: 2; margin: 0 !important; text-align: left !important; }
+div.cdBestRate div.cdResidencyGroup > div { display: block !important; width: auto !important; margin: 0 0 10px !important; }
+div.cdBestRate div.cdResidencyGroup select { width: 100% !important; max-width: 360px; margin: 6px 0 0 !important; }
+div.cdBestRate div.cdPaxQual h3,
+div.cdResidency label, div.cdDepAirport label, div.cdVendorPromo label {
+    display: block; margin: 0 0 8px !important;
+    font-size: 11px !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--Text) !important;
+}
+div.cdBestRate div.buttonBox { grid-column: 1 / -1; text-align: right !important; margin: 4px 0 0 !important; }
+
+/* 768-1023: two columns, proportional */
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+    #cdPaxBox { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); column-gap: 32px; }
+}
+/* phones: stacked, hairline between */
+@media only screen and (max-width: 767px) {
+    #cdPaxBox { grid-template-columns: minmax(0, 1fr); padding: 18px 16px !important; }
+    #cdPaxBox > div.cdBestRate { border-top: 1px solid var(--Border) !important; padding-top: 18px !important; }
+    div.cdBestRate { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+    div.cdBestRate div.cdResidencyGroup, div.cdBestRate div.cdVendorPromo { grid-column: 1; }
+    div.cdBestRate div.cdResidencyGroup select { max-width: none; }
+    div.cdBestRate div.cdPaxQual > div { display: inline-block; margin-right: 14px; }
+    div.cdBestRate div.buttonBox button { width: 100%; }
+}
+
+/* Tabs: joined to the panel */
+#cdTabArea { margin-top: 0 !important; }
+#cdTabArea > ul { margin: 0 !important; position: relative; z-index: 1; }
+#cdTabArea > ul li:not(.bookNow) {
+    background: #fff !important; color: var(--Text) !important;
+    border: 1px solid var(--Border) !important; border-bottom: none !important;
+}
+#cdTabArea > ul li.selected { background: var(--Surface) !important; color: var(--Brand-Primary) !important; }
+#cdTabArea div.tab {
+    background: var(--Surface) !important; border: 1px solid var(--Border) !important;
+    border-radius: 0 var(--radius-card) var(--radius-card) var(--radius-card) !important;
+}
+@media only screen and (min-width: 1024px) {
+    #cdTabArea > ul li.selected { margin-bottom: -1px !important; padding-bottom: 11px !important; }
+}
+@media only screen and (max-width: 1023px) {
+    #cdTabArea > ul li:not(.bookNow) { border-radius: 0 !important; border-bottom: none !important; }
+    #cdTabArea > ul li:first-child { border-radius: var(--radius-card) var(--radius-card) 0 0 !important; }
+    #cdTabArea div.tab { border-radius: 0 0 var(--radius-card) var(--radius-card) !important; }
+}
+/* the number select sits inside its label: label = row, select pushed right */
+div.cdPaxSelect div.paxType > div > label {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+}
+div.cdPaxSelect div.paxType > div > label > select { margin-left: auto !important; min-width: 72px; }
+div.cdPaxSelect div.paxType div.cdChildAges { flex: 0 0 100%; text-align: left !important; }
+div.cdPaxSelect div.paxType div.cdChildAges p { margin: 4px 0; color: var(--Text-Light) !important; font-size: 12px; line-height: 1.45; }
+@media only screen and (max-width: 1023px) { #cdPaxBox { margin-top: 24px !important; } }
