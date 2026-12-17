@@ -2183,3 +2183,16 @@ div.zzSpecialOffer div.code { margin-top: 14px; font-size: 11px !important; colo
     .crShipImage img.vlogo:is([src$="/580.png"], [src$="/608.png"]) { max-height: 33px !important; }
     .crShipImage img.vlogo[src$="/2617.png"] { max-height: 46px !important; }
 }
+
+/* CB small print: no hairline above; the disclaimer(s) and copyright run
+   together as one quiet paragraph, separated by dots. (Too long for one line:
+   ~1,290px on results, ~2,000px on cruise pages, vs 1,152px available.)
+   The copyright never splits across lines. */
+.zzTopDiv > footer { border-top: none !important; }
+.zzTopDiv > footer > p,
+.zzTopDiv > footer > .zzCopyrightNotice { display: inline !important; margin: 0 !important; }
+.zzTopDiv > footer > p::after { content: "\00a0\00b7\00a0\200b"; }   /* dot, then a break point */
+.zzTopDiv > footer > .zzCopyrightNotice { white-space: nowrap; }
+.zzTopDiv > footer, .zzTopDiv > footer * { font-size: 11px !important; color: var(--Text-Light) !important; }
+.zzTopDiv > footer a { text-decoration: none; cursor: pointer; }
+@media (hover: hover) { .zzTopDiv > footer a:hover { text-decoration: underline; } }
