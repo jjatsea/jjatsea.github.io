@@ -2676,3 +2676,346 @@ div.cdPaxSelect div.paxType div.cdChildAges p { margin: 4px 0; color: var(--Text
 /* same auto-focus ring on the selected sailing's Select (cruise page) */
 #cdSailingRates .zzSelectButton:focus-visible { outline: 2px solid #fff !important; outline-offset: -5px !important; }
 #cdSailingRates div.row.selected .zzSelectButton:focus-visible { outline: none !important; }
+
+/* =====================================================================
+   Booking steps (CruiseBase booking engine, /CBE/: FareCategory, Cabin,
+   Login, Passenger, and the steps after them). All scoped to div.zzTopDiv,
+   which only these pages have.
+   Same language as the cruise page: white panels with a light outline,
+   4px corners, navy headings, small uppercase labels, pink buttons.
+   Replaces CB's old navy (#224273) bars, yellow price text and boxes,
+   orange headings, grey panels and dark field borders.
+   ===================================================================== */
+div.zzTopDiv { color: var(--Text); }
+div.zzTopDiv a { color: var(--Brand-Secondary); }
+div.zzTopDiv h1, div.zzTopDiv h2, div.zzTopDiv h3 { color: var(--Brand-Primary); }
+
+/* --- Reservation summary (every step) --- */
+div.zzTopDiv div.zzBookingSummary div.box {
+    background: #fff !important; border: 1px solid var(--Border) !important;
+    border-radius: var(--radius-card); padding: 20px 24px !important; margin-bottom: 16px !important;
+}
+div.zzTopDiv div.zzBookingSummary h2 { color: var(--Brand-Primary) !important; font-weight: 900; }
+div.zzTopDiv div.zzBookingSummary div.box > div { border-color: var(--Border) !important; }
+div.zzTopDiv div.zzBookingSummary label,
+div.zzTopDiv div.zzBookingSummary span[class|=zzSummary] { color: var(--Text-Light); font-weight: 600; }
+div.zzTopDiv div.zzBookingSummary img { border-radius: var(--radius-card); }
+
+/* Bonus offers line: quiet, one line under the summary (no blue box) */
+div.zzTopDiv div.zzBookingSummary div.bonus {
+    background: none !important; border: none !important; border-radius: 0;
+    margin: 0 0 16px !important; padding: 0 !important; font-size: 12px; color: var(--Text-Light);
+}
+div.zzTopDiv div.zzBookingSummary div.bonus label {
+    font-size: 11px !important; font-weight: 900 !important; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--Text) !important; margin-right: 6px;
+}
+div.zzTopDiv div.zzBookingSummary div.bonus a { color: var(--Text) !important; text-decoration: none !important; }
+div.zzTopDiv div.zzBookingSummary div.bonus a b,
+div.zzTopDiv div.zzBookingSummary div.bonus a strong { font-weight: 700; }
+@media (hover: hover) { div.zzTopDiv div.zzBookingSummary div.bonus a:hover { color: var(--Brand-Secondary) !important; } }
+
+/* --- Cabin hold timer (Login, Passenger, ...) --- */
+div.zzTopDiv div.zzHoldTimer {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--Tint-Pink) !important; border: none !important; border-left: 3px solid var(--Brand-Tertiary) !important;
+    border-radius: var(--radius-card); color: var(--Text) !important;
+    padding: 10px 12px 10px 14px !important; margin: 12px 0 16px !important; font-size: 13px !important; font-weight: 600 !important;
+}
+div.zzTopDiv div.zzHoldTimer > span[id^=HoldReq] { order: 3; margin-left: auto; }
+div.zzTopDiv div.zzHoldTimer span.time {
+    order: 2; margin-left: 0 !important; color: var(--Brand-Primary) !important; font-size: 15px !important; font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+div.zzTopDiv span.zzCabinHoldExtendLink {
+    float: none !important; display: inline-block; margin: 0 !important; padding: 6px 12px !important;
+    background: #fff !important; color: var(--Brand-Primary) !important; border: 1px solid var(--Brand-Primary);
+    border-radius: var(--radius-card); font-size: 11px !important; font-weight: 900; letter-spacing: .06em;
+}
+@media (hover: hover) { div.zzTopDiv span.zzCabinHoldExtendLink:hover { background: var(--Brand-Primary) !important; color: #fff !important; } }
+
+/* --- Form fields (Login, Passenger, payment): same as the site's fields --- */
+div.zzTopDiv input[type=text], div.zzTopDiv input[type=password], div.zzTopDiv input[type=email],
+div.zzTopDiv input[type=tel], div.zzTopDiv input:not([type]), div.zzTopDiv select, div.zzTopDiv textarea {
+    box-sizing: border-box; height: 36px; padding: 0 10px; margin: 0;
+    font-size: 14px !important; color: var(--Text) !important;
+    background-color: #fff; border: 1px solid #c9d2ec !important; border-radius: var(--radius-card) !important;
+    box-shadow: none !important; max-width: 100%;
+}
+div.zzTopDiv textarea { height: auto; padding: 8px 10px; }
+div.zzTopDiv select { padding-right: 28px; }
+div.zzTopDiv input:focus, div.zzTopDiv select:focus, div.zzTopDiv textarea:focus {
+    outline: none; border-color: var(--Brand-Secondary) !important; box-shadow: 0 0 0 3px rgba(22,64,214,0.12) !important;
+}
+/* required fields: light pink tint (CB's was yellow) */
+div.zzTopDiv input.required, div.zzTopDiv select.required, div.zzTopDiv .required input, div.zzTopDiv .required select {
+    background-color: var(--Tint-Pink) !important;
+}
+div.zzTopDiv input[type=radio], div.zzTopDiv input[type=checkbox] { accent-color: var(--Brand-Primary); }
+@media only screen and (max-width: 767px) {
+    /* 16px stops iPhones zooming into a field when it's tapped */
+    div.zzTopDiv input[type=text], div.zzTopDiv input[type=password], div.zzTopDiv input:not([type]),
+    div.zzTopDiv select, div.zzTopDiv textarea { font-size: 16px !important; height: 42px; }
+}
+/* Field labels: small uppercase label over its field */
+div.zzTopDiv div.zzPaxForm div.formSection label,
+div.zzTopDiv div.zzCustomerForm div.formSection label,
+div.zzTopDiv div.lgLoginOption.exist div.formField label {
+    display: flex; flex-direction: column; gap: 5px; margin: 0 !important;
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--Text-Light);
+}
+div.zzTopDiv div.zzPaxForm div.formSection label > :is(input, select),
+div.zzTopDiv div.zzCustomerForm div.formSection label > :is(input, select),
+div.zzTopDiv div.lgLoginOption.exist div.formField label > :is(input, select) { font-weight: 400; }
+div.zzTopDiv div.formSection label > span[class^=zzFormLabel] { font: inherit; color: inherit; }
+/* passenger suffix box has no label text (the login form's has "Suffix"): add it */
+div.zzTopDiv div.zzPaxForm div.formSection.name > div:nth-child(5) label::before { content: "Suffix"; }
+div.zzTopDiv div.zzPaxForm div.formSection label input,
+div.zzTopDiv div.zzPaxForm div.formSection label select,
+div.zzTopDiv div.zzCustomerForm div.formSection label input,
+div.zzTopDiv div.zzCustomerForm div.formSection label select,
+div.zzTopDiv div.lgLoginOption.exist div.formField label input { width: 100% !important; max-width: none !important; }
+/* date fields (DD / month / YYYY in one label): label text on top, three boxes in a row */
+div.zzTopDiv div.formField.bdate label, div.zzTopDiv div.formField.pportidate label, div.zzTopDiv div.formField.pportedate label {
+    display: grid !important; grid-template-columns: 56px minmax(0, 1fr) 76px; column-gap: 6px; row-gap: 5px; white-space: nowrap;
+}
+div.zzTopDiv div.formField.bdate label > *, div.zzTopDiv div.formField.pportidate label > *, div.zzTopDiv div.formField.pportedate label > * { grid-row: 2; }
+
+/* --- Buttons: Continue like the site's primary button --- */
+div.zzTopDiv button.zzContinueButton { border: none !important; }
+/* CB focuses each step's main button on load, which Chrome shows as keyboard
+   focus: keep the ring inside the button (as on results) so it isn't a dark frame */
+div.zzTopDiv button.zzContinueButton:focus-visible,
+div.zzTopDiv button.zzSelectButton:focus-visible { outline: 2px solid #fff !important; outline-offset: -5px !important; box-shadow: none !important; }
+
+/* --- Step 1: Category / fare --- */
+div.zzTopDiv #fcCategoryList div.tabs { border-bottom: 1px solid var(--Border) !important; padding: 0 !important; display: flex; gap: 4px; flex-wrap: wrap; }
+div.zzTopDiv #fcCategoryList div.tabs > span {
+    margin: 0 0 -1px !important; padding: 10px 16px !important; font-size: 13px; font-weight: 700;
+    background: #fff !important; color: var(--Text-Light) !important;
+    border: 1px solid var(--Border) !important; border-bottom: none !important; border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+div.zzTopDiv #fcCategoryList div.tabs > span.selected { color: var(--Brand-Primary) !important; font-weight: 900; border-bottom: 1px solid #fff !important; }
+@media (hover: hover) { div.zzTopDiv #fcCategoryList div.tabs > span:not(.selected):hover { color: var(--Brand-Primary) !important; } }
+div.zzTopDiv div.fcCategoryListing {
+    border: 1px solid var(--Border) !important; border-radius: var(--radius-card); padding: 0 !important; margin: 16px 0 0;
+}
+div.zzTopDiv #fcCategoryList div.tab > div.fcCategoryListing:first-child { margin-top: 16px; }
+div.zzTopDiv div.fcCategoryListing h2 {
+    margin: 0 !important; padding: 12px 18px !important; font-size: 13px !important; font-weight: 900;
+    letter-spacing: .06em; text-transform: uppercase;
+    background: var(--Surface) !important; color: var(--Brand-Primary) !important; border-bottom: 1px solid var(--Border);
+}
+div.zzTopDiv div.fcCategoryListing span.frPrice { color: var(--Brand-Primary) !important; font-size: 17px !important; letter-spacing: 0; }
+div.zzTopDiv div.fcCategoryListing div.catInfo { padding: 16px 18px 0; }
+div.zzTopDiv div.fcCategoryListing div.catInfo img { border-radius: var(--radius-card); }
+div.zzTopDiv div.fcCategoryListing div.fareInfo { padding: 4px 18px 8px; }
+div.zzTopDiv div.fcCategoryListing div.fareInfo > div:nth-child(even) { border-left-color: var(--Border) !important; }
+div.zzTopDiv div.fcCategoryListing div.fareInfo > div > div { border-top-color: var(--Border) !important; }
+div.zzTopDiv div.fcCategoryListing div.fareInfo h3 {
+    color: var(--Brand-Primary) !important; font-size: 13px !important; font-weight: 900; letter-spacing: .06em;
+}
+div.zzTopDiv div.fcCategoryListing div.fareInfo h4,
+div.zzTopDiv div.fcCategoryListing div.fareInfo h4.special { color: var(--Brand-Primary) !important; }
+div.zzTopDiv div.fcCategoryListing div.fareInfo h4.norefund,
+div.zzTopDiv div.caCategoryListing div.priceBox strong.norefund { color: var(--Text) !important; font-weight: 700 !important; }
+div.zzTopDiv div.fcCategoryListing div.fareInfo h5 {
+    color: var(--Text) !important; font-size: 11px !important; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+}
+div.zzTopDiv div.fcCategoryListing div.fareInfo li,
+div.zzTopDiv div.fcCategoryListing div.fareInfo p,
+div.zzTopDiv div.fcCategoryListing div.fareInfo div.amGroup { color: var(--Text-Light) !important; }
+div.zzTopDiv div.fcCategoryListing div.fareInfo li a { color: var(--Text) !important; text-decoration: none !important; }
+@media (hover: hover) { div.zzTopDiv div.fcCategoryListing div.fareInfo li a:hover { color: var(--Brand-Secondary) !important; } }
+/* price boxes: white card, no yellow for the non-refundable fare */
+div.zzTopDiv div.fcCategoryListing div.priceBox,
+div.zzTopDiv div.fcCategoryListing div.priceBox.special {
+    background: #fff !important; border: 1px solid var(--Border) !important; border-radius: var(--radius-card);
+    padding: 10px 14px !important; top: 0 !important;
+}
+div.zzTopDiv div.fcCategoryListing div.priceBox h2,
+div.zzTopDiv div.fcCategoryListing div.priceBox strong,
+div.zzTopDiv div.fcCategoryListing div.fareInfo div.priceBox h4 {
+    background: none !important; border: none !important; padding: 0 !important; margin: 0 0 2px !important;
+    color: var(--Text-Light) !important; font-size: 11px !important; font-weight: 900 !important; letter-spacing: .06em; text-transform: uppercase;
+}
+div.zzTopDiv div.fcCategoryListing div.fareInfo div.priceBox h4.special { color: var(--Text) !important; margin-top: 2px !important; }
+div.zzTopDiv div.fcCategoryListing div.priceBox div.price { color: var(--Brand-Primary) !important; font-weight: 900; margin-top: 4px; }
+div.zzTopDiv div.fcCategoryListing div.priceBox div.zzBookingPricing h4 { color: var(--Brand-Primary) !important; font-size: 12px !important; text-transform: none; letter-spacing: 0; }
+div.zzTopDiv div.fcCategoryListing div.priceBox div.label { color: var(--Text-Light); }
+div.zzTopDiv div.fcCategoryListing div.priceBox div.zzBookingPricing {
+    background: #fff !important; border: 1px solid var(--Border) !important; border-radius: var(--radius-card);
+    box-shadow: 0 6px 20px rgba(0,27,121,0.14); text-align: left;
+}
+
+/* --- Step 2: Cabin --- */
+div.zzTopDiv #csMainSection {
+    background: #fff !important; border: 1px solid var(--Border) !important; border-radius: var(--radius-card); padding: 20px !important;
+}
+div.zzTopDiv #csMainSection > h2 { color: var(--Brand-Primary) !important; font-size: 15px !important; font-weight: 900; }
+div.zzTopDiv #csMainSection > h2 span.cat { color: var(--Text-Light) !important; }
+div.zzTopDiv div.csCategoryUpgradeSection {
+    background: #fff !important; border: 1px solid var(--Border) !important; border-radius: var(--radius-card); padding: 16px 18px !important;
+}
+div.zzTopDiv div.csCategoryUpgradeItem { border-top-color: var(--Border) !important; }
+div.zzTopDiv div.csCategoryUpgradeItem span.price,
+div.zzTopDiv div.csCategoryUpgradeItem span.catCode { color: var(--Brand-Primary) !important; font-weight: 900; }
+div.zzTopDiv div.csCategoryUpgradeItem p { color: var(--Text-Light); }
+div.zzTopDiv div.csCabinNumbers h2 {
+    background-color: var(--Brand-Primary) !important; color: #fff !important; padding: 7px 10px !important;
+    font-size: 11px !important; font-weight: 900 !important; letter-spacing: .06em; text-transform: uppercase;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+div.zzTopDiv div.csCabinNumbers div.deck {
+    background: #fff !important; border: 1px solid var(--Border) !important; border-top: none !important;
+    border-radius: 0 0 var(--radius-card) var(--radius-card); padding: 10px !important;
+}
+div.zzTopDiv div.csCabinNumbers div.deck div.buttonBox { margin-top: 10px; }
+div.zzTopDiv div.csCabinImage > p, div.zzTopDiv div.csCabinNumbers p { color: var(--Text-Light); }
+div.zzTopDiv div.csCabinNumbers div.legend p { border-top-color: var(--Border) !important; }
+
+/* --- Step 3: Login or Register --- */
+div.zzTopDiv #lgLoginTypeSelectBox { font-size: 14px !important; }
+div.zzTopDiv #lgLoginTypeSelectBox > div { margin: 0 0 10px !important; }
+div.zzTopDiv #lgLoginTypeSelectBox > div label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--Text); }
+div.zzTopDiv #lgLoginTypeSelectBox > div input { margin: 0 !important; width: 16px; height: 16px; }
+div.zzTopDiv #lgLoginTypeSelectBox > div.selected,
+div.zzTopDiv #lgLoginTypeSelectBox > div.selected label { color: var(--Brand-Primary) !important; font-weight: 900 !important; }
+div.zzTopDiv div.lgLoginOption {
+    background: #fff !important; border: 1px solid var(--Border) !important; border-radius: var(--radius-card);
+    padding: 20px 22px !important; font-size: 13px !important;
+}
+div.zzTopDiv div.lgLoginOption h2 { font-size: 17px !important; font-weight: 900; margin-bottom: 6px !important; }
+div.zzTopDiv div.lgLoginOption > p { color: var(--Text-Light); }
+div.zzTopDiv div.lgLoginOption a { color: var(--Brand-Secondary) !important; text-decoration: none; font-weight: 600; }
+@media (hover: hover) { div.zzTopDiv div.lgLoginOption a:hover { text-decoration: underline; } }
+div.zzTopDiv div.lgLoginOption.exist > div:first-of-type { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+div.zzTopDiv div.lgLoginOption div.formField.remember label {
+    flex-direction: row !important; align-items: center; gap: 8px; text-transform: none !important; letter-spacing: 0 !important;
+    font-size: 13px !important; font-weight: 400 !important; color: var(--Text) !important;
+}
+div.zzTopDiv div.lgLoginOption div.formField.remember label input { width: auto !important; }
+/* new-customer form: rows of fields */
+div.zzTopDiv div.zzCustomerForm div.formSection {
+    display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px 14px;
+    float: none !important; width: auto !important; text-align: left !important; overflow: visible !important;
+    margin: 0 0 14px !important; padding: 0 !important; border: none !important;
+}
+div.zzTopDiv div.zzCustomerForm div.formSection > div { grid-column: span 4; margin: 0 !important; }
+div.zzTopDiv div.zzCustomerForm div.formSection.name > div:nth-child(1),
+div.zzTopDiv div.zzCustomerForm div.formSection.name > div:nth-child(5) { grid-column: span 2; }
+div.zzTopDiv div.zzCustomerForm div.formSection.name > div:nth-child(2),
+div.zzTopDiv div.zzCustomerForm div.formSection.name > div:nth-child(4) { grid-column: span 3; }
+div.zzTopDiv div.zzCustomerForm div.formSection.name > div:nth-child(3) { grid-column: span 2; }
+div.zzTopDiv div.zzCustomerForm div.formSection.addr > div:nth-child(-n+2) { grid-column: span 6; }
+div.zzTopDiv div.zzCustomerForm div.formSection.phone > div:nth-child(4) { grid-column: span 2; }
+div.zzTopDiv div.zzCustomerForm div.formSection.phone > div:nth-child(n+5) { grid-column: span 5; }
+div.zzTopDiv div.zzCustomerForm div.formSection.passw { border-top: 1px solid var(--Border) !important; padding-top: 14px !important; }
+div.zzTopDiv div.zzCustomerForm div.formSection.passw > div { grid-column: span 6; }
+div.zzTopDiv div.zzCustomerForm div.formSection.passw label { position: relative; }
+div.zzTopDiv div.zzCustomerForm div.formSection.passw label input { padding-right: 36px; }
+div.zzTopDiv div.zzCustomerForm div.formSection.passw label span.zzPwdToggleBtn {
+    position: absolute; right: 10px; bottom: 10px; margin: 0 !important; line-height: 0;
+}
+div.zzTopDiv div.zzCustomerForm div.zzPwdHint { margin-top: 5px; font-size: 11px; color: var(--Text-Light); }
+/* empty hidden-input field and CB's "Mandatory fields are highlighted in yellow." (fields are pink now) */
+div.zzTopDiv div.zzCustomerForm div.formSection.passw > div.formField:not(:has(input:not([type=hidden]))) { display: none !important; }
+div.zzTopDiv div.zzCustomerForm div.formSection.passw > p { grid-column: 1 / -1; margin: 0 !important; font-size: 0; }
+div.zzTopDiv div.zzCustomerForm div.formSection.passw > p::before { content: "Highlighted fields are required."; font-size: 12px; color: var(--Text-Light); }
+div.zzTopDiv div.zzCustomerForm div.button { text-align: right; margin-top: 16px !important; }
+
+/* --- Step 4: Passengers --- */
+div.zzTopDiv div.zzPaxForm {
+    background: #fff !important; border: 1px solid var(--Border) !important; border-radius: var(--radius-card);
+    font-size: 13px !important; margin-bottom: 16px !important; overflow: hidden;
+}
+div.zzTopDiv div.zzPaxForm h3.zzTitleBox {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 0 !important; padding: 10px 18px !important; text-align: left !important;
+    background: var(--Surface) !important; color: var(--Brand-Primary) !important; border-bottom: 1px solid var(--Border);
+    font-size: 14px !important; font-weight: 600 !important;
+}
+div.zzTopDiv div.zzPaxForm h3.zzTitleBox span.title { float: none !important; }
+div.zzTopDiv div.zzPaxForm h3.zzTitleBox strong { font-weight: 900; letter-spacing: .04em; }
+div.zzTopDiv div.zzPaxForm h3.zzTitleBox label { display: flex; align-items: center; gap: 8px; margin: 0 !important; color: var(--Text-Light); font-size: 13px; }
+div.zzTopDiv div.zzPaxForm h3.zzTitleBox select { width: auto; margin: 0 !important; background-color: #fff; }
+/* one 12-column grid of fields per passenger (sections flattened into it) */
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px 14px; padding-bottom: 18px;
+}
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) > * { grid-column: 1 / -1; }
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) > h3.zzTitleBox { margin-bottom: 4px !important; }
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection:not(.same) { display: contents !important; }
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection > div { grid-column: span 4; margin: 0 !important; width: auto !important; float: none !important; }
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(1),
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(3),
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(5) { grid-column: span 2; }
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(2),
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(4) { grid-column: span 3; }
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection div.formField.addr { grid-column: span 6; }
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name div input { width: 100% !important; }
+/* grid gutters at the panel edges (the flattened fields sit straight in the grid) */
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) { padding-left: 18px; padding-right: 18px; }
+div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) > h3.zzTitleBox { margin-left: -18px !important; margin-right: -18px !important; }
+div.zzTopDiv div.zzPaxForm div.pxSameAddrCb label { display: inline-flex; align-items: center; gap: 8px; color: var(--Text); cursor: pointer; }
+div.zzTopDiv div.zzPaxForm div.pxSameAddrCb input { margin: 0 !important; width: 16px; height: 16px; }
+/* dining / special services / Continue */
+div.zzTopDiv #pxServicesForm { padding: 16px 18px !important; }
+div.zzTopDiv #pxServicesForm div.formSection { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 0 !important; }
+div.zzTopDiv #pxServicesForm div.formSection > div { margin: 0 !important; }
+div.zzTopDiv #pxServicesForm div.formField.dining { display: flex; align-items: center; gap: 10px; background: none !important; }
+div.zzTopDiv #pxServicesForm div.formField.dining label {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--Text-Light);
+}
+div.zzTopDiv #pxServicesForm select { margin: 0 !important; }
+div.zzTopDiv #pxServicesForm div.formSection > div.formField:last-child { flex: 1; display: flex !important; align-items: center; gap: 16px; }
+div.zzTopDiv #pxServicesForm div.specialServices { flex: 1; width: auto !important; margin: 0 !important; color: var(--Text-Light); }
+div.zzTopDiv #pxServicesForm div.specialServices a { color: var(--Brand-Secondary) !important; font-weight: 600; text-decoration: none; }
+div.zzTopDiv div.zzPrettyPics img { border-radius: var(--radius-card); }
+/* fine print: CB's "All yellow-highlighted fields must filled in." -> fields are pink now */
+#pxDisclaimerArea p > b:first-child:has(> em) { font-size: 0; }
+#pxDisclaimerArea p > b:first-child:has(> em)::before { content: "Important: highlighted fields are required."; font-size: 11px; }
+#pxDisclaimerArea, #pxRateDisclaimer { color: var(--Text-Light); }
+
+/* accordion arrow (phones): navy on the light header */
+div.zzTopDiv div.fcCategoryListing h2 span.frPrice::after { color: var(--Brand-Primary) !important; }
+@media only screen and (max-width: 767px) {
+    /* fare tabs: one even row (CB stacks them at odd widths) */
+    div.zzTopDiv #fcCategoryList div.tabs { flex-wrap: nowrap; gap: 6px; border-bottom: none !important; }
+    div.zzTopDiv #fcCategoryList div.tabs > span {
+        flex: 1 1 0; min-width: 0; margin: 0 !important; padding: 8px 6px !important; text-align: center;
+        font-size: 12px; line-height: 1.3; border: 1px solid var(--Border) !important; border-radius: var(--radius-card);
+    }
+    div.zzTopDiv #fcCategoryList div.tabs > span.selected {
+        border-color: var(--Brand-Primary) !important; background: var(--Tint-Navy) !important;
+    }
+    div.zzTopDiv div.fcCategoryListing { margin-top: 10px; }
+    div.zzTopDiv div.fcCategoryListing h2 { padding: 12px 14px !important; }
+    div.zzTopDiv div.fcCategoryListing > div:empty { display: none; }
+    /* fare name left, its price right (a long name wraps instead of pushing the price out) */
+    div.zzTopDiv div.fcCategoryListing div.fareInfo h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    div.zzTopDiv div.fcCategoryListing div.fareInfo h3 span { float: none !important; flex: none; white-space: nowrap; }
+    div.zzTopDiv div.fcCategoryListing div.catInfo { padding: 14px 14px 0; }
+    div.zzTopDiv div.fcCategoryListing div.fareInfo { padding: 4px 14px 8px; }
+    div.zzTopDiv div.fcCategoryListing div.fareInfo > div,
+    div.zzTopDiv div.fcCategoryListing div.fareInfo > div:nth-child(even) {
+        background: #fff !important; border: 1px solid var(--Border) !important; border-radius: var(--radius-card); padding: 0 12px !important;
+    }
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection > div,
+    div.zzTopDiv div.zzCustomerForm div.formSection > div { grid-column: 1 / -1 !important; }
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(1),
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(5),
+    div.zzTopDiv div.zzCustomerForm div.formSection.name > div:nth-child(1),
+    div.zzTopDiv div.zzCustomerForm div.formSection.name > div:nth-child(5) { grid-column: span 6 !important; }
+    /* Title and Suffix share the first row, then First / Middle / Last */
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) > h3.zzTitleBox { order: -10; }
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div { order: -3; }
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(1) { order: -5; }
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) div.formSection.name > div:nth-child(5) { order: -4; }
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) { padding-left: 14px; padding-right: 14px; }
+    div.zzTopDiv div.zzPaxForm:not(#pxServicesForm) > h3.zzTitleBox { margin-left: -14px !important; margin-right: -14px !important; padding: 10px 14px !important; }
+    div.zzTopDiv div.lgLoginOption.exist > div:first-of-type { grid-template-columns: minmax(0, 1fr); }
+    div.zzTopDiv div.lgLoginOption { padding: 16px !important; }
+    div.zzTopDiv #pxServicesForm div.formSection > div.formField:last-child { flex-direction: column; align-items: stretch; }
+    div.zzTopDiv button.zzContinueButton { width: 100%; }
+}
