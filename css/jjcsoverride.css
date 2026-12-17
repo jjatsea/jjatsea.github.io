@@ -1901,3 +1901,18 @@ div.zzAjaxMask::after {
 }
 @keyframes jj-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { div.zzAjaxMask::after { animation-duration: 2.4s; } }
+
+/* The panel's two section headings: one style, same left edge, same gap
+   below (they were identical type but sat 1px apart and spaced differently) */
+.lfSelectCriteria > h2,
+.lfBestDealBox > h2 {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    line-height: 1.3;
+    color: var(--Brand-Primary) !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+}
+.lfTopDiv > form > .lfBestDealBox { padding: 0 7px !important; margin-top: 28px !important; }
+.lfSelectCriteria > .lfDestination { margin-top: 0 !important; }
+.lfBestDealBox .lfPaxOptions h3 { margin-top: 0 !important; }
