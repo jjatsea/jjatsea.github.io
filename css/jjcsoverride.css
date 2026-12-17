@@ -2663,3 +2663,16 @@ div.cdPaxSelect div.paxType div.cdChildAges p { margin: 4px 0; color: var(--Text
    card). Keyboard ring now sits inside the button; none on the auto-focused one. */
 .crCruiseListing .zzSelectButton:focus-visible { outline: 2px solid #fff !important; outline-offset: -5px !important; }
 #crCruiseListings > article:first-of-type .zzSelectButton:focus-visible { outline: none !important; }
+
+/* Tabs: white panel, outline only (less pale blue on the page). Selected tab
+   is white too and opens into the panel; navy text marks it. */
+#cdTabArea div.tab { background: #fff !important; }
+#cdTabArea > ul li.selected { background: #fff !important; color: var(--Brand-Primary) !important; font-weight: 900 !important; }
+#cdTabArea > ul li:not(.bookNow):not(.selected) { color: var(--Text-Light) !important; }
+@media (hover: hover) { #cdTabArea > ul li:not(.bookNow):not(.selected):hover { color: var(--Brand-Primary) !important; } }
+@media only screen and (max-width: 1023px) {
+    #cdTabArea > ul li.selected { box-shadow: inset 3px 0 0 var(--Brand-Primary); }
+}
+/* same auto-focus ring on the selected sailing's Select (cruise page) */
+#cdSailingRates .zzSelectButton:focus-visible { outline: 2px solid #fff !important; outline-offset: -5px !important; }
+#cdSailingRates div.row.selected .zzSelectButton:focus-visible { outline: none !important; }
