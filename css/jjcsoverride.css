@@ -1837,3 +1837,38 @@ iframe.zzCustHdrFrame, iframe.zzCustFtrFrame { display: block; }
     box-shadow: none !important;
     background-color: var(--Tint-Navy) !important;
 }
+
+/* Search button closes the fields card (like the site's search bar):
+   fields → button → links → "Find the best deal". Order only — the deal
+   options still apply on Search. */
+.lfTopDiv > form { display: flex; flex-direction: column; }
+.lfTopDiv > form > * { order: 4; }
+.lfTopDiv > form > .lfSelectCriteria { order: 1; padding-bottom: 0 !important; overflow: visible; }
+.lfTopDiv > form > .lfButtonBox { order: 2; padding: 0 7px 4px !important; }
+.lfTopDiv > form > .lfBestDealBox { order: 3; }
+/* last field row: square bottom corners, the button carries the rounding */
+.lfSelectCriteria > div.lfDate,
+.lfSelectCriteria > div.lfDays { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+.lfButtonBox > div:first-child { margin: 0 !important; }
+.lfButtonBox button.zwSearchButton {
+    width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 0 var(--radius-card) var(--radius-card) !important;
+}
+/* the two links on one line with a divider */
+.lfButtonBox > div:nth-child(n+2) {
+    display: inline-block !important;
+    float: none !important;
+    width: auto !important;
+    margin: 12px 0 0 !important;
+}
+.lfButtonBox > div:nth-child(3)::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 14px;
+    margin: 0 12px;
+    vertical-align: -2px;
+    background: var(--Border);
+}
+.lfButtonBox a.zzHighlightText { font-size: 14px !important; }
