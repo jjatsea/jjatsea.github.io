@@ -1920,20 +1920,6 @@ div.zzAjaxMask::after {
 /* =====================================================================
    Results, round 2
    ===================================================================== */
-/* Toolbar: quieter — no box, just a hairline under it */
-@media only screen and (min-width: 1024px) {
-    #crHeader2 {
-        background: transparent !important;
-        border: none !important;
-        border-bottom: 1px solid var(--Border) !important;
-        border-radius: 0 !important;
-        padding: 6px 2px 14px !important;
-    }
-}
-#crHeader2 h1.crSCriteria { font-size: 13px !important; color: var(--Text-Light) !important; }
-#crHeader2 .crSortLinks, #crHeader2 .crPaging { font-size: 13px; }
-#crHeader2 .crSortLinks span { font-weight: 400 !important; color: var(--Text-Light) !important; }
-
 /* Bonus offers no longer wrap under the Select button: the list and its
    heading form their own column beside the button */
 .crBonusOffers > h4,
@@ -1949,12 +1935,23 @@ div.zzAjaxMask::after {
     margin: 2px 0 6px !important;
 }
 
-/* Prices box: brand hairline instead of the dark grey frame */
+/* Prices are the focal point of each card: a light brand-blue panel and
+   larger figures carry the emphasis (the old dark grey frame did it with a
+   heavy line) */
 div.crPrices {
-    border: 1px solid var(--Border) !important;
+    background-color: var(--Tint-Navy) !important;
+    border: none !important;
     border-radius: var(--radius-card);
 }
 div.crPrices > .label span { color: var(--Text-Light); }
+div.crPrices div.cabinType .label { color: var(--Text); }
+div.crPrices div.price {
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    color: var(--Brand-Primary) !important;
+    line-height: 1.25;
+}
+div.crPrices div.perDay { color: var(--Text-Light); }
 
 /* Compare: quieter link, navy checkbox */
 .crCompareLink a {
