@@ -2241,3 +2241,123 @@ div.crCompareLink:has(input:checked) a::after {
     font-size: 13px; font-weight: 900; color: var(--Brand-Primary);
 }
 div.crCompareLink:has(input:checked) a:hover { background: var(--Brand-Secondary); }
+
+
+/* =====================================================================
+   Cruise comparison page (CruiseCompare.aspx)
+   Same language as the results cards / cruise pages: full 1200 width,
+   navy heading with a quiet back link (pink stays for Select), label
+   column in Surface with small-caps labels, white cells with hairlines,
+   everything left-aligned, navy prices, flat section bands, 4px corners.
+   Phones: the table scrolls sideways with the labels pinned.
+   ===================================================================== */
+#ccMainBody { margin: 28px 0 40px !important; }
+#ccMainBody h1 {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    margin: 0 0 18px !important; color: var(--Brand-Primary) !important;
+    font-size: 24px !important; font-weight: 900; line-height: 1.25;
+}
+#ccMainBody h1 button.ccBackButton {
+    order: -1; float: none !important; position: absolute; transform: translateY(-26px);
+    background: none !important; border: none !important; box-shadow: none !important;
+    padding: 0 !important; margin: 0 !important; border-radius: 0 !important;
+    color: var(--Brand-Secondary) !important; font-size: 14px !important; font-weight: 700 !important;
+    text-transform: none !important; letter-spacing: normal !important; cursor: pointer;
+}
+#ccMainBody h1 button.ccBackButton::before { content: "\2039\00a0"; }
+@media (hover: hover) { #ccMainBody h1 button.ccBackButton:hover { text-decoration: underline; } }
+#ccMainBody h1 { position: relative; padding-top: 26px; }
+
+#ccMainBody table {
+    width: 100%; margin: 0 !important; table-layout: fixed;
+    border: 1px solid var(--Border) !important; border-collapse: separate; border-spacing: 0;
+    border-radius: var(--radius-card); overflow: hidden; background: #fff;
+}
+#ccMainBody td {
+    width: auto; padding: 14px 16px !important;
+    border: none !important; border-top: 1px solid var(--Border) !important; border-left: 1px solid var(--Border) !important;
+    font-size: 14px !important; line-height: 1.45; color: var(--Text) !important;
+    font-weight: 400 !important; text-align: left !important; vertical-align: top;
+}
+#ccMainBody tr:first-child td { border-top: none !important; }
+#ccMainBody td:first-child {
+    width: 150px; border-left: none !important;
+    background: var(--Surface) !important; color: var(--Text) !important;
+    font-size: 11px !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: .08em;
+}
+/* section breaks: flat light band instead of the grey gradient */
+#ccMainBody tr.spacer td {
+    height: 10px; padding: 0 !important; background: var(--Surface) !important; background-image: none !important;
+    border-left: none !important;
+}
+
+/* logos: transparent PNG versions (CB serves boxed JPGs here) */
+#ccMainBody img.ccVendor { display: block; width: auto; max-width: 140px; max-height: 40px; margin: 0 !important; }
+#ccMainBody img.ccVendor[src$="/613.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/613.png"); }
+#ccMainBody img.ccVendor[src$="/566.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/566.png"); }
+#ccMainBody img.ccVendor[src$="/2470.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2470.png"); }
+#ccMainBody img.ccVendor[src$="/578.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/578.png"); }
+#ccMainBody img.ccVendor[src$="/580.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/580.png"); }
+#ccMainBody img.ccVendor[src$="/568.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/568.png"); }
+#ccMainBody img.ccVendor[src$="/582.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/582.png"); }
+#ccMainBody img.ccVendor[src$="/2616.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2616.png"); }
+#ccMainBody img.ccVendor[src$="/696.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/696.png"); }
+#ccMainBody img.ccVendor[src$="/608.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/608.png"); }
+#ccMainBody img.ccVendor[src$="/638.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/638.png"); }
+#ccMainBody img.ccVendor[src$="/624.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/624.png"); }
+#ccMainBody img.ccVendor[src$="/558.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/558.png"); }
+#ccMainBody img.ccVendor[src$="/664.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/664.png"); }
+#ccMainBody img.ccVendor[src$="/2440.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2440.png"); }
+#ccMainBody img.ccVendor[src$="/2617.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2617.png"); }
+#ccMainBody img.ccVendor[src$="/636.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/636.png"); }
+#ccMainBody img.ccVendor[src$="/712.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/712.png"); }
+#ccMainBody img.ccVendor[src$="/644.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/644.png"); }
+#ccMainBody img.ccVendor[src$="/631.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/631.png"); }
+#ccMainBody img.ccVendor[src$="/2355.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2355.png"); }
+#ccMainBody img.ccVendor[src$="/648.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/648.png"); }
+#ccMainBody img.ccVendor[src$="/2370.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2370.png"); }
+#ccMainBody img.ccVendor[src$="/565.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/565.png"); }
+
+/* ship: uncropped 3:2 photo, name under it */
+#ccMainBody tr.ccShipRow img { display: block; width: 100% !important; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card); margin: 0 0 10px !important; }
+#ccMainBody tr.ccShipRow h4 { margin: 0; font-size: 16px; font-weight: 900; color: var(--Brand-Primary); line-height: 1.3; }
+#ccMainBody tr.ccDestinationRow td:not(:first-child),
+#ccMainBody tr.ccLengthRow td:not(:first-child) { font-weight: 700 !important; }
+
+/* prices: label left, navy price right, "pp" quiet; "—" when none */
+#ccMainBody tr.ccPricesRow td div { display: flex; align-items: baseline; gap: 4px; padding: 3px 0; text-align: left; }
+#ccMainBody tr.ccPricesRow td div span:first-child { float: none; margin-right: auto; color: var(--Text-Light); font-size: 13px; }
+#ccMainBody tr.ccPricesRow td div span.price { color: var(--Brand-Primary) !important; font-weight: 900; font-size: 16px; }
+#ccMainBody tr.ccPricesRow td div { color: var(--Text-Light); font-size: 12px; }
+#ccMainBody tr.ccPricesRow td div:not(:has(.price))::after { content: "\2014"; color: var(--Text-Light); }
+#ccMainBody tr.ccPricesRow td div br { display: none; }
+#ccMainBody tr.ccButtonRow td { padding: 12px 16px 16px !important; }
+#ccMainBody tr.ccButtonRow td:first-child { background: var(--Surface) !important; }
+
+/* itinerary: map with corners, doesn't pop out on hover; day list */
+#ccMainBody tr.ccItinRow img { display: block; width: 100% !important; height: auto; border-radius: var(--radius-card); margin: 0 0 10px; }
+#ccMainBody tr.ccItinRow img:hover { position: static !important; width: 100% !important; }
+#ccMainBody tr.ccItinRow td div:first-child { height: auto; }
+#ccMainBody tr.ccItinRow td div { padding: 2px 0; font-size: 13px; }
+#ccMainBody tr.ccItinRow td div strong { color: var(--Text-Light); font-weight: 700; }
+
+/* ship details: label left, value right; quiet link */
+#ccMainBody tr.ccShipDetailsRow td > div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 13px; text-align: left; }
+#ccMainBody tr.ccShipDetailsRow td > div span { float: none; color: var(--Text-Light); }
+#ccMainBody tr.ccShipDetailsRow h4.linkBox { margin: 10px 0 0; text-align: left; font-size: 14px; }
+#ccMainBody tr.ccShipDetailsRow h4.linkBox a { color: var(--Brand-Secondary) !important; text-decoration: none !important; font-weight: 700; cursor: pointer; }
+@media (hover: hover) { #ccMainBody tr.ccShipDetailsRow h4.linkBox a:hover { text-decoration: underline !important; } }
+
+/* Select focus ring: CB focuses the first Select on load, which shows the
+   browser's blue ring. Keep a ring for keyboard users, in brand navy. */
+.zzSelectButton:focus:not(:focus-visible) { outline: none !important; }
+.zzSelectButton:focus-visible { outline: 2px solid var(--Brand-Primary) !important; outline-offset: 2px; }
+
+/* phones/tablets: table scrolls sideways, labels pinned */
+@media only screen and (max-width: 767px) {
+    #ccMainBody { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 20px 0 32px !important; }
+    #ccMainBody table { width: auto; min-width: 100%; table-layout: auto; }
+    #ccMainBody td { min-width: 190px; }
+    #ccMainBody td:first-child { position: sticky; left: 0; z-index: 1; min-width: 0; width: 96px; padding: 12px !important; }
+    #ccMainBody h1 { font-size: 20px !important; }
+}
