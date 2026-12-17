@@ -2789,14 +2789,18 @@ div.zzTopDiv button.zzContinueButton:focus-visible,
 div.zzTopDiv button.zzSelectButton:focus-visible { outline: 2px solid #fff !important; outline-offset: -5px !important; box-shadow: none !important; }
 
 /* --- Step 1: Category / fare --- */
-div.zzTopDiv #fcCategoryList div.tabs { border-bottom: 1px solid var(--Border) !important; padding: 0 !important; display: flex; gap: 4px; flex-wrap: wrap; }
+/* fare tabs: a row of even buttons (CB's folder tabs left notches in the line
+   under them and stood apart from the category cards) */
+div.zzTopDiv #fcCategoryList div.tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 !important; border-bottom: none !important; }
 div.zzTopDiv #fcCategoryList div.tabs > span {
-    margin: 0 0 -1px !important; padding: 10px 16px !important; font-size: 13px; font-weight: 700;
+    margin: 0 !important; padding: 9px 16px !important; font-size: 13px; font-weight: 700; line-height: 1.3;
     background: #fff !important; color: var(--Text-Light) !important;
-    border: 1px solid var(--Border) !important; border-bottom: none !important; border-radius: var(--radius-card) var(--radius-card) 0 0;
+    border: 1px solid var(--Border) !important; border-radius: var(--radius-card);
 }
-div.zzTopDiv #fcCategoryList div.tabs > span.selected { color: var(--Brand-Primary) !important; font-weight: 900; border-bottom: 1px solid #fff !important; }
-@media (hover: hover) { div.zzTopDiv #fcCategoryList div.tabs > span:not(.selected):hover { color: var(--Brand-Primary) !important; } }
+div.zzTopDiv #fcCategoryList div.tabs > span.selected {
+    color: var(--Brand-Primary) !important; font-weight: 900; border-color: var(--Brand-Primary) !important; background: var(--Tint-Navy) !important;
+}
+@media (hover: hover) { div.zzTopDiv #fcCategoryList div.tabs > span:not(.selected):hover { color: var(--Brand-Primary) !important; border-color: #b9c4e6 !important; } }
 div.zzTopDiv div.fcCategoryListing {
     border: 1px solid var(--Border) !important; border-radius: var(--radius-card); padding: 0 !important; margin: 16px 0 0;
 }
@@ -2807,6 +2811,10 @@ div.zzTopDiv div.fcCategoryListing h2 {
     background: var(--Surface) !important; color: var(--Brand-Primary) !important; border-bottom: 1px solid var(--Border);
 }
 div.zzTopDiv div.fcCategoryListing span.frPrice { color: var(--Brand-Primary) !important; font-size: 17px !important; letter-spacing: 0; }
+/* category name and price on one centred line (the price comes first in CB's markup) */
+div.zzTopDiv div.fcCategoryListing h2 { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 12px; }
+div.zzTopDiv div.fcCategoryListing h2 span.frPrice { float: none !important; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+div.zzTopDiv div.fcCategoryListing h2 span.frPrice::after { float: none !important; margin: 0 !important; }
 div.zzTopDiv div.fcCategoryListing div.catInfo { padding: 16px 18px 0; }
 div.zzTopDiv div.fcCategoryListing div.catInfo img { border-radius: var(--radius-card); }
 div.zzTopDiv div.fcCategoryListing div.fareInfo { padding: 4px 18px 8px; }
@@ -2961,12 +2969,18 @@ div.zzTopDiv div.zzPaxForm div.pxSameAddrCb label { display: inline-flex; align-
 div.zzTopDiv div.zzPaxForm div.pxSameAddrCb input { margin: 0 !important; width: 16px; height: 16px; }
 /* dining / special services / Continue */
 div.zzTopDiv #pxServicesForm { padding: 16px 18px !important; }
-div.zzTopDiv #pxServicesForm div.formSection { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 0 !important; }
-div.zzTopDiv #pxServicesForm div.formSection > div { margin: 0 !important; }
-div.zzTopDiv #pxServicesForm div.formField.dining { display: flex; align-items: center; gap: 10px; background: none !important; }
-div.zzTopDiv #pxServicesForm div.formField.dining label {
-    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--Text-Light);
+div.zzTopDiv #pxServicesForm div.formSection { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 14px 24px; padding: 0 !important; }
+/* dining / bedding / any other preference: small label over its box (dining had it beside) */
+div.zzTopDiv #pxServicesForm div.formSection > div.formField:not(:last-child) {
+    display: flex !important; flex-direction: column; align-items: stretch; gap: 5px; background: none !important;
 }
+div.zzTopDiv #pxServicesForm div.formSection > div.formField:not(:last-child) label {
+    display: block; margin: 0 !important; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--Text-Light);
+}
+div.zzTopDiv #pxServicesForm div.formSection > div.formField:not(:last-child) label:has(select) { display: flex; flex-direction: column; gap: 5px; }
+div.zzTopDiv #pxServicesForm div.formSection > div.formField:not(:last-child) select { min-width: 180px; text-transform: none; }
+div.zzTopDiv #pxServicesForm div.formSection > div.formField:last-child { align-self: center; }
+div.zzTopDiv #pxServicesForm div.formSection > div { margin: 0 !important; }
 div.zzTopDiv #pxServicesForm select { margin: 0 !important; }
 div.zzTopDiv #pxServicesForm div.formSection > div.formField:last-child { flex: 1; display: flex !important; align-items: center; gap: 16px; }
 div.zzTopDiv #pxServicesForm div.specialServices { flex: 1; width: auto !important; margin: 0 !important; color: var(--Text-Light); }
@@ -2977,18 +2991,35 @@ div.zzTopDiv div.zzPrettyPics img { border-radius: var(--radius-card); }
 #pxDisclaimerArea p > b:first-child:has(> em)::before { content: "Important: highlighted fields are required."; font-size: 11px; }
 #pxDisclaimerArea, #pxRateDisclaimer { color: var(--Text-Light); }
 
+/* price details: a navy (i) instead of CB's magnifying glass, with room around it */
+div.zzTopDiv img.maglass {
+    box-sizing: border-box; width: 16px !important; height: 16px !important; padding: 0 !important;
+    margin: 0 0 0 7px !important; vertical-align: -2px; cursor: help;
+    object-position: -100px 0; /* hides CB's image; the icon is the background */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.2' fill='none' stroke='%23001b79' stroke-width='1.4'/%3E%3Crect x='7.25' y='6.9' width='1.5' height='4.8' rx='.75' fill='%23001b79'/%3E%3Ccircle cx='8' cy='4.75' r='.95' fill='%23001b79'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+@media (hover: hover) { div.zzTopDiv img.maglass:hover { opacity: .75; } }
+/* cabin layout photo: on hover it grows over the text instead of jumping out of
+   the layout (CB made it absolute, which pulled the text left under it) */
+@media only screen and (min-width: 768px) {
+    div.zzTopDiv div.fcCategoryListing div.catInfo img.cabinImg {
+        position: relative; transform-origin: 0 0; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    div.zzTopDiv div.fcCategoryListing div.catInfo img.cabinImg:hover {
+        position: relative !important; width: 16% !important; z-index: 3;
+        transform: scale(2.2); background: #fff; box-shadow: 0 8px 24px rgba(0,27,121,0.18);
+    }
+}
+/* CB ends each category card with an empty note paragraph (5px margin): the
+   strip under collapsed headers on phones */
+div.zzTopDiv div.fcCategoryListing > div > p:empty { display: none; }
+div.zzTopDiv div.fcCategoryListing > div:last-child > p:not(:empty) { margin: 0 18px 14px !important; color: var(--Text-Light) !important; }
 /* accordion arrow (phones): navy on the light header */
 div.zzTopDiv div.fcCategoryListing h2 span.frPrice::after { color: var(--Brand-Primary) !important; }
 @media only screen and (max-width: 767px) {
     /* fare tabs: one even row (CB stacks them at odd widths) */
-    div.zzTopDiv #fcCategoryList div.tabs { flex-wrap: nowrap; gap: 6px; border-bottom: none !important; }
-    div.zzTopDiv #fcCategoryList div.tabs > span {
-        flex: 1 1 0; min-width: 0; margin: 0 !important; padding: 8px 6px !important; text-align: center;
-        font-size: 12px; line-height: 1.3; border: 1px solid var(--Border) !important; border-radius: var(--radius-card);
-    }
-    div.zzTopDiv #fcCategoryList div.tabs > span.selected {
-        border-color: var(--Brand-Primary) !important; background: var(--Tint-Navy) !important;
-    }
+    div.zzTopDiv #fcCategoryList div.tabs { flex-wrap: nowrap; gap: 6px; }
+    div.zzTopDiv #fcCategoryList div.tabs > span { flex: 1 1 0; min-width: 0; padding: 8px 6px !important; text-align: center; font-size: 12px; }
     div.zzTopDiv div.fcCategoryListing { margin-top: 10px; }
     div.zzTopDiv div.fcCategoryListing h2 { padding: 12px 14px !important; }
     div.zzTopDiv div.fcCategoryListing > div:empty { display: none; }
