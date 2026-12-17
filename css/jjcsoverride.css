@@ -2018,3 +2018,15 @@ div.crBonusOffers li { margin-bottom: 2px; }
     div.crPrices div.price { font-size: 17px !important; }
     .crShipImage img.vlogo { margin: 0 0 8px !important; }
 }
+
+/* Phones/tablets: CB hides the real bonus offers and shows a generic
+   "Special Bonus" box that does nothing when tapped. Show the first two
+   offers instead (same label style as "Prices from"); Select stays in
+   CB's mobile action row. */
+@media only screen and (max-width: 1023px) {
+    div.crBonusOffers { display: block !important; margin: 0 0 4px !important; }
+    div.crBonusOffers .zzSelectButton { display: none !important; }
+    div.crBonusOffers > ul { padding-right: 0 !important; font-size: 13px; }
+    div.crBonusOffers li:nth-child(n+3) { display: none; }
+    .crListingIcons a.special { display: none !important; }
+}
