@@ -2055,3 +2055,77 @@ div.crBonusOffers li a:hover { text-decoration: underline; }
         margin: 14px 0 0 !important;
     }
 }
+
+/* ----- Bonus offers window (ExclusiveOffers.aspx, opened from "Bonus offers ›"
+   and from each offer on desktop) -----
+   White page; heading renamed to match the link; the offer list is one card
+   with hairline rows (like the search panel), the current offer tinted;
+   CB's generic low-res stock photos are hidden; section headings use the
+   small-caps label style of "Prices from" / "Bonus offers"; details sit in
+   the light Surface panel. */
+#sopBody { background: #fff !important; }
+#sopTopDiv { max-width: 760px; margin: 0 auto; padding: 22px 24px 32px; box-sizing: border-box; }
+#sopTopDiv > h1 {
+    background: none !important; color: var(--Brand-Primary) !important;
+    font-size: 0 !important; text-align: left !important; text-transform: none !important;
+    margin: 0 0 14px !important; padding: 0 !important;
+}
+#sopTopDiv > h1::before { content: "Bonus offers"; font-size: 20px; font-weight: 900; line-height: 1.3; }
+#sopMainBody { margin: 0 !important; }
+/* One-offer windows have no heading in CB's markup: add the same one */
+#sopTopDiv:not(:has(> h1)) #sopMainBody::before {
+    content: "Bonus offer"; display: block; margin: 0 0 14px;
+    font-size: 20px; font-weight: 900; line-height: 1.3; color: var(--Brand-Primary);
+}
+
+#sopMainBody ul.tabs {
+    margin: 0 0 22px !important; padding: 0 !important;
+    border: 1px solid var(--Border); border-radius: var(--radius-card);
+    overflow: hidden; background: #fff;
+}
+#sopMainBody ul.tabs li {
+    margin: 0 !important; padding: 11px 16px !important;
+    border: none !important; border-top: 1px solid var(--Border) !important;
+    background: #fff !important; color: var(--Text) !important;
+    font-size: 14px; line-height: 1.4;
+}
+#sopMainBody ul.tabs li:first-child { border-top: none !important; }
+#sopMainBody ul.tabs li b { color: var(--Brand-Primary); }
+#sopMainBody ul.tabs li.selected {
+    background: var(--Tint-Navy) !important;
+    box-shadow: inset 3px 0 0 var(--Brand-Primary);
+}
+@media (hover: hover) {
+    #sopMainBody ul.tabs li:not(.selected):hover { background: var(--Surface) !important; }
+}
+
+div.zzSpecialOffer > img, div.zzSpecialOffer div.image { display: none !important; }
+div.zzSpecialOffer h1 {
+    margin: 0 0 6px !important; font-size: 18px !important; line-height: 1.35;
+    color: var(--Brand-Primary) !important;
+}
+div.zzSpecialOffer hr { display: none; }
+div.zzSpecialOffer h2 { display: inline; margin: 0; font-size: 14px !important; color: var(--Text) !important; }
+div.zzSpecialOffer h2.vendor { font-weight: 700; }
+div.zzSpecialOffer h2.vendor::after { content: "\00a0\2022\00a0"; font-weight: 400; }
+div.zzSpecialOffer h2.ship { font-weight: 400; }
+div.zzSpecialOffer h3 { margin: 4px 0 18px !important; font-size: 13px !important; color: var(--Text-Light) !important; }
+div.zzSpecialOffer span.dates { margin-left: 2px; letter-spacing: normal !important; color: var(--Text); }
+
+div.zzSpecialOffer div.details {
+    border: none !important; border-radius: var(--radius-card);
+    background: var(--Surface) !important; padding: 4px 20px 18px !important;
+}
+div.zzSpecialOffer h4 {
+    margin: 16px 0 6px !important;
+    font-size: 11px !important; font-weight: 900; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--Text) !important;
+}
+div.zzSpecialOffer ul { margin: 0 0 0 18px !important; font-size: 14px; line-height: 1.5; color: var(--Text) !important; }
+div.zzSpecialOffer li { margin-bottom: 4px !important; color: var(--Text) !important; }
+div.zzSpecialOffer div.code { margin-top: 14px; font-size: 11px !important; color: var(--Text-Light); }
+
+@media only screen and (max-width: 600px) {
+    #sopTopDiv { padding: 18px 16px 28px; }
+    div.zzSpecialOffer div.details { padding: 2px 16px 16px !important; }
+}
