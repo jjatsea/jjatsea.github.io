@@ -2019,22 +2019,29 @@ div.crBonusOffers li { margin-bottom: 2px; }
     .crShipImage img.vlogo { margin: 0 0 8px !important; }
 }
 
-/* Phones/tablets: CB hides the offers list and shows a "Special Bonus" box
-   that does nothing when tapped. Replace the box with a quiet "Bonus offers ›"
-   link drawn as part of the Select button, so a tap goes to the cruise page,
-   where the offers are listed. Only on cruises that have offers. */
+/* Phones/tablets: CB hides the offers list and shows a "Special Bonus" box,
+   which opens CB's full offers list (ExclusiveOffers.aspx) in a new window.
+   Keep that behaviour, but restyle the box as a quiet "Bonus offers ›" link
+   to the left of Select. Only cruises with offers have the box. */
 @media only screen and (max-width: 1023px) {
-    .crListingIcons a.special { display: none !important; }
-    .crListingIcons:has(a.special) .zzSelectButton { position: relative; overflow: visible !important; }
-    .crListingIcons:has(a.special) .zzSelectButton::after {
+    .crListingIcons a.special {
+        float: right !important; display: flex !important; align-items: center;
+        height: 31px; margin: 0 2px 0 0 !important; padding: 0 !important; /* + Select's 16px margin = 18px gap */
+        border: none !important; background: none !important; border-radius: 0 !important;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+        width: auto !important; min-width: 0 !important; overflow: visible !important;
+        text-transform: none !important; letter-spacing: normal !important;
+    }
+    .crListingIcons a.special > div.special { display: none !important; }
+    .crListingIcons a.special::before {
         content: "Bonus offers \203A";
-        position: absolute; right: 100%; top: 50%; transform: translateY(-50%);
-        margin-right: 18px; padding: 10px 0;
-        white-space: nowrap; background: none;
-        font-size: 13px; font-weight: 700; letter-spacing: normal; text-transform: none;
-        color: var(--Brand-Secondary);
+        white-space: nowrap;
+        font-size: 13px; font-weight: 700; color: var(--Brand-Secondary);
     }
 }
+/* Desktop: each listed offer opens CB's offers window at that offer. */
+div.crBonusOffers li a { cursor: pointer; }
+div.crBonusOffers li a:hover { text-decoration: underline; }
 
 /* Desktop: Select acts on the whole card, so it sits at the card's bottom
    right (after the offers), as it does on phones/tablets. The offers list
