@@ -2203,11 +2203,11 @@ div.zzSpecialOffer div.code { margin-top: 14px; font-size: 11px !important; colo
    checked cruises, so it read like a label but acted like a button.
    - In each card, "Compare" becomes a plain label (the link is hidden).
    - When a box is checked, that card's real link is pinned to the bottom
-     of the window as a bar: "Compare cruises (N) ›". Every checked card's
+     of the window as a bar: "Compare cruises" + a pink count badge. Every checked card's
      link sits in the same spot; the last one paints on top, and its
      counter already includes every checked card above it = the total.
    - Wording works for any N (a "pick one more" state for N=1 would need
-     nested :has(), which browsers don't allow).
+     nested :has(), which browsers don't allow). No arrow: it's a button.
    Count covers this page; CB still includes picks from earlier pages.
    ===================================================================== */
 #crCruiseListings { counter-reset: cmp; }
@@ -2227,8 +2227,17 @@ div.crCompareLink:has(input:checked) a {
     background: var(--Brand-Primary); box-shadow: 0 8px 24px rgba(0,27,121,.28);
     font-size: 0 !important; white-space: nowrap; cursor: pointer;
 }
+div.crCompareLink:has(input:checked) a { display: flex !important; align-items: center; gap: 10px; }
 div.crCompareLink:has(input:checked) a::before {
-    content: "Compare cruises (" counter(cmp) ") \203A";
+    content: "Compare cruises";
     font-size: 15px; font-weight: 700; color: #fff;
+}
+/* count as a small pink badge */
+div.crCompareLink:has(input:checked) a::after {
+    content: counter(cmp);
+    min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 11px; background: var(--Brand-Accent);
+    font-size: 13px; font-weight: 900; color: var(--Brand-Primary);
 }
 div.crCompareLink:has(input:checked) a:hover { background: var(--Brand-Secondary); }
