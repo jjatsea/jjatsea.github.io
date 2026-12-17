@@ -1916,3 +1916,51 @@ div.zzAjaxMask::after {
 .lfTopDiv > form > .lfBestDealBox { padding: 0 7px !important; margin-top: 28px !important; }
 .lfSelectCriteria > .lfDestination { margin-top: 0 !important; }
 .lfBestDealBox .lfPaxOptions h3 { margin-top: 0 !important; }
+
+/* =====================================================================
+   Results, round 2
+   ===================================================================== */
+/* Toolbar: quieter — no box, just a hairline under it */
+@media only screen and (min-width: 1024px) {
+    #crHeader2 {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid var(--Border) !important;
+        border-radius: 0 !important;
+        padding: 6px 2px 14px !important;
+    }
+}
+#crHeader2 h1.crSCriteria { font-size: 13px !important; color: var(--Text-Light) !important; }
+#crHeader2 .crSortLinks, #crHeader2 .crPaging { font-size: 13px; }
+#crHeader2 .crSortLinks span { font-weight: 400 !important; color: var(--Text-Light) !important; }
+
+/* Bonus offers no longer wrap under the Select button: the list and its
+   heading form their own column beside the button */
+.crBonusOffers > h4,
+.crBonusOffers > ul { overflow: hidden; }
+.crBonusOffers > ul { padding-right: 16px; }
+/* heading as a small label, like the search panel's field labels */
+.crBonusOffers > h4 {
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--Brand-Primary) !important;
+    margin: 2px 0 6px !important;
+}
+
+/* Prices box: brand hairline instead of the dark grey frame */
+div.crPrices {
+    border: 1px solid var(--Border) !important;
+    border-radius: var(--radius-card);
+}
+div.crPrices > .label span { color: var(--Text-Light); }
+
+/* Compare: quieter link, navy checkbox */
+.crCompareLink a {
+    color: var(--Text-Light) !important;
+    text-decoration: none !important;
+    font-size: 13px;
+}
+.crCompareLink a:hover { color: var(--Brand-Secondary) !important; }
+.crCompareLink input[type=checkbox] { accent-color: var(--Brand-Primary); }
