@@ -1868,3 +1868,36 @@ iframe.zzCustHdrFrame, iframe.zzCustFtrFrame { display: block; }
     background: var(--Border);
 }
 .lfButtonBox a.zzHighlightText { font-size: 14px !important; }
+
+/* Loading cover (shown while CB refreshes the dropdowns): CB sizes it 100%
+   but never sets top/left, so it started at the panel padding and hung off
+   the right/bottom edge. Pin it to the panel, and make it a light veil with
+   a small navy spinner instead of a grey block. */
+div.zzAjaxMask {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto !important;
+    height: auto !important;
+    background-color: rgba(255,255,255,0.65) !important;
+    opacity: 1 !important;
+    border-radius: var(--radius-card);
+    cursor: progress;
+    font-size: 0;
+}
+div.zzAjaxMask::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: min(50%, 170px);
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border: 3px solid var(--Border);
+    border-top-color: var(--Brand-Primary);
+    border-radius: 50%;
+    animation: jj-spin .8s linear infinite;
+}
+@keyframes jj-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { div.zzAjaxMask::after { animation-duration: 2.4s; } }
