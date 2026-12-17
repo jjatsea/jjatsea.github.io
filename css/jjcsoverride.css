@@ -2129,3 +2129,65 @@ div.zzSpecialOffer div.code { margin-top: 14px; font-size: 11px !important; colo
     #sopTopDiv { padding: 18px 16px 28px; }
     div.zzSpecialOffer div.details { padding: 2px 16px 16px !important; }
 }
+
+/* =====================================================================
+   Result card photo + logo
+   - Ship photo is never cropped (CB serves 600x400, 3:2) and gets the
+     site's 4px corners. Desktop >=1150: 300x200 (was 225x150); 1024-1149
+     keeps 225 so the price row isn't cramped. Same 24px gap to the details.
+   - Logo sits in one slot under the photo, left-aligned with it. Logos are
+     sized by shape so they look about the same size: wide, short marks get
+     more width, tall/stacked marks more height (by CB vendor id).
+   - Phones: CB hides the photo; show it full width at the top of the card
+     with the logo under it. 600-767: photo left, details right.
+   ===================================================================== */
+.crShipImage > img.ship { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: var(--radius-card); }
+.crShipImage { margin: 0 !important; text-align: left !important; }
+
+@media only screen and (min-width: 1024px) {
+    .crShipImage { width: 225px !important; }
+    div.crCruiseBox { margin-left: 249px !important; }
+}
+@media only screen and (min-width: 1150px) {
+    .crShipImage { width: 300px !important; }
+    div.crCruiseBox { margin-left: 324px !important; }
+}
+
+/* logo slot */
+.crShipImage img.vlogo {
+    width: auto !important; height: auto !important;
+    max-width: 130px !important; max-height: 34px !important;
+    margin: 16px 0 0 !important; float: none !important; display: block;
+}
+/* wide, short wordmarks (Princess, Norwegian, Silversea, Hurtigruten) */
+.crShipImage img.vlogo:is([src$="/636.png"], [src$="/624.png"], [src$="/648.png"], [src$="/565.png"]) { max-width: 150px !important; max-height: 24px !important; }
+/* tall / stacked marks (Seabourn, Costa, Regent, Windstar, Virgin, Disney, Riviera) */
+.crShipImage img.vlogo:is([src$="/644.png"], [src$="/578.png"], [src$="/631.png"], [src$="/664.png"], [src$="/2616.png"], [src$="/582.png"], [src$="/2440.png"]) { max-width: 110px !important; max-height: 44px !important; }
+/* thin or padded artwork that reads small (Cunard, Holland America) */
+.crShipImage img.vlogo:is([src$="/580.png"], [src$="/608.png"]) { max-width: 150px !important; max-height: 40px !important; }
+/* Explora: small mark with lots of space in the file */
+.crShipImage img.vlogo[src$="/2617.png"] { max-width: 100px !important; max-height: 56px !important; }
+
+/* 768-1023: CB's two columns (photo 31%); details 20px from the photo (CB
+   left ~8px); logo left-aligned under the photo like desktop */
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+    .crShipImage img.vlogo { margin-top: 14px !important; }
+    div.crCruiseBox { margin-left: calc(31% + 20px) !important; }
+}
+/* 600-767: photo left, details right (CB stacks them and hides the photo) */
+@media only screen and (min-width: 600px) and (max-width: 767px) {
+    .crShipImage { float: left !important; width: 38% !important; }
+    .crShipImage > img.ship { display: block !important; }
+    div.crCruiseBox { margin-left: calc(38% + 20px) !important; }
+    .crShipImage img.vlogo { margin-top: 12px !important; }
+}
+/* phones: photo full width at the top, logo under it */
+@media only screen and (max-width: 599px) {
+    .crShipImage { float: none !important; width: auto !important; }
+    .crShipImage > img.ship { display: block !important; }
+    .crShipImage img.vlogo { margin: 12px 0 10px !important; max-height: 28px !important; }
+    .crShipImage img.vlogo:is([src$="/636.png"], [src$="/624.png"], [src$="/648.png"], [src$="/565.png"]) { max-height: 20px !important; }
+    .crShipImage img.vlogo:is([src$="/644.png"], [src$="/578.png"], [src$="/631.png"], [src$="/664.png"], [src$="/2616.png"], [src$="/582.png"], [src$="/2440.png"]) { max-height: 38px !important; }
+    .crShipImage img.vlogo:is([src$="/580.png"], [src$="/608.png"]) { max-height: 33px !important; }
+    .crShipImage img.vlogo[src$="/2617.png"] { max-height: 46px !important; }
+}
