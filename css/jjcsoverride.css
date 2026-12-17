@@ -2657,3 +2657,9 @@ div.cdPaxSelect div.paxType > div > label > select { margin-left: auto !importan
 div.cdPaxSelect div.paxType div.cdChildAges { flex: 0 0 100%; text-align: left !important; }
 div.cdPaxSelect div.paxType div.cdChildAges p { margin: 4px 0; color: var(--Text-Light) !important; font-size: 12px; line-height: 1.45; }
 @media only screen and (max-width: 1023px) { #cdPaxBox { margin-top: 24px !important; } }
+
+/* Results Select focus: CB focuses the first card's Select on load, and Chrome
+   treats that as keyboard focus, so the outside ring showed (clipped by the
+   card). Keyboard ring now sits inside the button; none on the auto-focused one. */
+.crCruiseListing .zzSelectButton:focus-visible { outline: 2px solid #fff !important; outline-offset: -5px !important; }
+#crCruiseListings > article:first-of-type .zzSelectButton:focus-visible { outline: none !important; }
