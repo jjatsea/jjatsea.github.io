@@ -2031,7 +2031,11 @@ div.crBonusOffers li { margin-bottom: 2px; }
     div.crBonusOffers > ul { padding-right: 0 !important; font-size: 13px; }
 }
 @media only screen and (max-width: 1023px) and (hover: none) {
-    div.crBonusOffers { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    /* iOS only moves :hover to a tapped element it treats as clickable, so
+       the open list never closed. Making the whole page "clickable" lets a
+       tap anywhere outside the list close it. */
+    html, body { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    div.crBonusOffers { cursor: pointer; }
     div.crBonusOffers > h4 {
         display: flex !important; align-items: center; justify-content: space-between;
         margin: 0 !important; padding: 11px 14px !important;
