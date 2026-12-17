@@ -2035,3 +2035,20 @@ div.crBonusOffers li { margin-bottom: 2px; }
         color: var(--Brand-Secondary);
     }
 }
+
+/* Select = one price column wide, directly under the last price box, so the
+   price row ends in its action. (The price grid is 4 equal columns with 2px
+   gaps across the same width as the offers / icons row.) */
+div.crBonusOffers .zzSelectButton,
+.crListingIcons .zzSelectButton {
+    width: calc((100% - 6px) / 4) !important;
+    min-width: 0 !important;
+    padding-left: 0 !important; padding-right: 0 !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+}
+/* 768-1023: the icons row spans photo + details, but the prices sit in the
+   details column (CB: margin-left 32%, so 68% wide). */
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+    .crListingIcons .zzSelectButton { width: calc((68% - 6px) / 4) !important; }
+}
