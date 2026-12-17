@@ -2196,3 +2196,39 @@ div.zzSpecialOffer div.code { margin-top: 14px; font-size: 11px !important; colo
 .zzTopDiv > footer, .zzTopDiv > footer * { font-size: 11px !important; color: var(--Text-Light) !important; }
 .zzTopDiv > footer a { text-decoration: none; cursor: pointer; }
 @media (hover: hover) { .zzTopDiv > footer a:hover { text-decoration: underline; } }
+
+/* =====================================================================
+   Compare bar (desktop; CB hides compare below 1150px)
+   CB's "Compare" link next to each checkbox runs the comparison of ALL
+   checked cruises, so it read like a label but acted like a button.
+   - In each card, "Compare" becomes a plain label (the link is hidden).
+   - When a box is checked, that card's real link is pinned to the bottom
+     of the window as a bar: "Compare cruises (N) ›". Every checked card's
+     link sits in the same spot; the last one paints on top, and its
+     counter already includes every checked card above it = the total.
+   - Wording works for any N (a "pick one more" state for N=1 would need
+     nested :has(), which browsers don't allow).
+   Count covers this page; CB still includes picks from earlier pages.
+   ===================================================================== */
+#crCruiseListings { counter-reset: cmp; }
+#crCruiseListings > article:has(.crCompareLink input:checked) { counter-increment: cmp; }
+
+@media only screen and (min-width: 1150px) {
+    div.crCompareLink { display: flex; align-items: center; gap: 6px; }
+}
+div.crCompareLink::before { content: "Compare"; font-size: 13px; color: var(--Text-Light); }
+div.crCompareLink a { display: none !important; }
+
+div.crCompareLink:has(input:checked) a {
+    display: block !important;
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    z-index: 900; margin: 0 !important;
+    padding: 13px 26px; border-radius: var(--radius-card);
+    background: var(--Brand-Primary); box-shadow: 0 8px 24px rgba(0,27,121,.28);
+    font-size: 0 !important; white-space: nowrap; cursor: pointer;
+}
+div.crCompareLink:has(input:checked) a::before {
+    content: "Compare cruises (" counter(cmp) ") \203A";
+    font-size: 15px; font-weight: 700; color: #fff;
+}
+div.crCompareLink:has(input:checked) a:hover { background: var(--Brand-Secondary); }
