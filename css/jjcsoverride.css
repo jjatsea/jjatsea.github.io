@@ -2035,3 +2035,16 @@ div.crBonusOffers li { margin-bottom: 2px; }
         color: var(--Brand-Secondary);
     }
 }
+
+/* Desktop: Select acts on the whole card, so it sits at the card's bottom
+   right (after the offers), as it does on phones/tablets. The offers list
+   uses the full width. */
+@media only screen and (min-width: 1024px) {
+    div.crBonusOffers { display: flex !important; flex-direction: column; }
+    div.crBonusOffers > h4, div.crBonusOffers > ul { overflow: visible; }
+    div.crBonusOffers > ul { padding-right: 0 !important; }
+    div.crBonusOffers .zzSelectButton {
+        order: 3; float: none !important; align-self: flex-end;
+        margin: 14px 0 0 !important;
+    }
+}
