@@ -2361,3 +2361,171 @@ div.crCompareLink:has(input:checked) a:hover { background: var(--Brand-Secondary
     #ccMainBody td:first-child { position: sticky; left: 0; z-index: 1; min-width: 0; width: 96px; padding: 12px !important; }
     #ccMainBody h1 { font-size: 20px !important; }
 }
+
+
+/* =====================================================================
+   Advanced Cruise Search (default.aspx?type=advanced)
+   Same panel language as the results search: Surface panel, thin border,
+   4px; small-caps section labels; lists as white bordered boxes; navy
+   checkboxes; navy Search with magnifier. Phones: sections are white rows
+   with the site chevron (CB's navy bars with a text arrow).
+   ===================================================================== */
+#asMainBody { margin-top: 28px; margin-bottom: 40px; }
+#asMainBody > h1 { font-size: 24px !important; font-weight: 900; color: var(--Brand-Primary) !important; margin: 0 0 14px !important; }
+#asSortBy { color: var(--Text) !important; font-size: 13px !important; font-weight: 700 !important; margin-bottom: 10px !important; }
+#asCriteriaMainPanel {
+    background: var(--Surface) !important; border: 1px solid var(--Border) !important;
+    border-radius: var(--radius-card); padding: 20px 22px !important;
+}
+#asCriteriaMainPanel h2 {
+    font-size: 11px !important; font-weight: 900 !important; letter-spacing: .08em;
+    color: var(--Text) !important; text-transform: uppercase; margin: 0 0 8px !important;
+}
+#asCriteriaMainPanel section.top > div:first-child { border-right-color: var(--Border) !important; }
+#asCriteriaMainPanel section.top label { color: var(--Text-Light); font-size: 13px; }
+#asCriteriaMainPanel ul {
+    background: #fff !important; border: 1px solid var(--Border); border-radius: var(--radius-card);
+    padding: 8px 10px !important; box-sizing: border-box; font-size: 13px !important; color: var(--Text) !important;
+}
+#asDestination > div { background: #fff; border: 1px solid var(--Border); border-radius: var(--radius-card); }
+#asDestination ul { border: none !important; }
+#asCriteriaMainPanel ul > li { padding: 2px 0; line-height: 1.45; }
+#asCriteriaMainPanel ul > li:first-child { font-weight: 700 !important; text-transform: none !important; }
+#asCriteriaMainPanel ul > li.selected { color: var(--Brand-Primary) !important; font-weight: 700; }
+#asCriteriaMainPanel ul > li.dsbl { color: #a9b0c2 !important; }
+#asCriteriaMainPanel input[type=checkbox], #asNonRef input[type=checkbox] { accent-color: var(--Brand-Primary); }
+#asNonRef { font-size: 13px; color: var(--Text); }
+#asButtonBox { margin-top: 18px !important; }
+#asButtonBox button.asSearchButton {
+    min-width: 260px; border-radius: var(--radius-card) !important;
+    background: var(--Brand-Primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20'/%3E%3C/svg%3E") no-repeat calc(50% - 38px) center / 17px 17px !important;
+    color: #fff !important; border: none !important; box-shadow: none !important;
+    padding: 13px 0 13px 22px !important; font-size: 15px !important; font-weight: 600 !important;
+    text-transform: none !important; letter-spacing: 0;
+}
+#asButtonBox button.asSearchButton:hover { background-color: var(--Brand-Secondary) !important; }
+#asButtonBox button.asSearchButton:focus:not(:focus-visible) { outline: none !important; }
+#asButtonBox button.asSearchButton:focus-visible { outline: 2px solid var(--Brand-Primary) !important; outline-offset: 2px; }
+
+@media only screen and (max-width: 599px) {
+    #asCriteriaMainPanel { padding: 16px !important; }
+    #asCriteriaMainPanel section.top > div:first-child { border-bottom-color: var(--Border) !important; }
+    #asCriteriaMainPanel span.sectionButton { display: none !important; }
+    #asCriteriaMainPanel section.main h2,
+    #asDestination h2 {
+        display: flex; align-items: center; justify-content: space-between;
+        background: #fff !important; color: var(--Text) !important;
+        border: 1px solid var(--Border); border-radius: var(--radius-card);
+        padding: 14px 14px !important; margin: 0 0 8px !important;
+    }
+    #asCriteriaMainPanel section.main h2::after,
+    #asDestination h2::after { content: ""; width: 12px; height: 8px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23001b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 12px 8px; transition: transform .2s; }
+    #asCriteriaMainPanel section.main > div:has(> ul[style*="block"]) h2::after,
+    #asDestination:has(ul[style*="block"]) h2::after { transform: rotate(180deg); }
+    #asDestination > div { border: none; background: none; }
+    #asDestination ul { border: 1px solid var(--Border) !important; }
+    #asCriteriaMainPanel div.formField { margin-bottom: 8px !important; }
+    #asButtonBox button.asSearchButton { width: 100%; }
+}
+
+/* =====================================================================
+   Cruise Port Search (homeport.aspx)
+   Map: brand dots (pink, navy when hovered/selected), quiet title card.
+   Filters: pill chips (white + thin border; navy when selected).
+   Price table: same as the comparison page - light header, hairlines,
+   navy prices, small-caps group headings, transparent logos.
+   (This page has no mobile viewport tag, so phones show it zoomed out
+   at 980px - can't be changed from CSS; the desktop layout scales down.)
+   ===================================================================== */
+#psMainBody, main#csMainBody { margin-top: 28px; margin-bottom: 40px; }
+#psMap { border-radius: var(--radius-card); }
+[id|=psDot] { fill: var(--Brand-Tertiary) !important; stroke: #fff !important; stroke-width: 1.5px; }
+[id|=psDot].hover, [id|=psDot].default { fill: var(--Brand-Primary) !important; }
+#psTitleBlock {
+    background: rgba(255,255,255,.92) !important; opacity: 1 !important;
+    border: 1px solid var(--Border) !important; border-radius: var(--radius-card) !important;
+    font: 600 12px 'Avenir', -apple-system, sans-serif !important; color: var(--Text);
+    padding: 8px 14px !important;
+}
+#psTitleBlock span[class|=psMapTitle] {
+    color: var(--Brand-Primary) !important; font-style: normal !important; text-shadow: none !important;
+    font-size: 18px !important; font-weight: 900; margin-bottom: 2px;
+}
+form.selMap label.selMap { font-size: 13px; color: var(--Text-Light); }
+
+#psButtonBar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 16px 0 14px !important; }
+#psButtonBar > span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-right: 18px; }
+#psButtonBar label {
+    margin: 0 6px 0 0 !important; font-size: 11px !important; font-weight: 900 !important;
+    letter-spacing: .08em; color: var(--Text) !important;
+}
+#psButtonBar button {
+    background: #fff !important; color: var(--Text) !important;
+    border: 1px solid var(--Border) !important; border-radius: 999px !important;
+    padding: 6px 14px !important; font-size: 13px !important; font-weight: 600 !important;
+    box-shadow: none !important; cursor: pointer;
+}
+@media (hover: hover) { #psButtonBar button:not(.selected):hover { border-color: var(--Brand-Primary) !important; color: var(--Brand-Primary) !important; } }
+#psButtonBar button.selected { background: var(--Brand-Primary) !important; border-color: var(--Brand-Primary) !important; color: #fff !important; }
+
+table#psPriceMatrix {
+    border-collapse: separate !important; border-spacing: 0; width: 100%;
+    border: 1px solid var(--Border); border-radius: var(--radius-card); overflow: hidden; background: #fff;
+}
+table#psPriceMatrix th, table#psPriceMatrix td {
+    border: none !important; border-top: 1px solid var(--Border) !important; border-left: 1px solid var(--Border) !important;
+    padding: 8px 6px !important; font-size: 13px;
+}
+table#psPriceMatrix th:first-child, table#psPriceMatrix td:first-child { border-left: none !important; }
+table#psPriceMatrix thead th {
+    border-top: none !important; background: var(--Surface) !important; color: var(--Text) !important;
+    font-size: 12px !important; font-weight: 700; line-height: 1.3;
+}
+table#psPriceMatrix thead th span { color: var(--Text); font-weight: 900; }
+table#psPriceMatrix thead th { color: var(--Text-Light) !important; }
+table#psPriceMatrix thead th:first-child { background: var(--Surface) !important; text-align: left; padding-left: 14px !important; }
+table#psPriceMatrix thead th:first-child a { color: var(--Brand-Primary) !important; font-size: 17px; font-weight: 900; text-decoration: none; }
+table#psPriceMatrix tr.subheading td,
+table#psPriceMatrix tr.subheading td:first-child {
+    background: var(--Tint-Navy) !important; color: var(--Text-Light) !important;
+    font-size: 11px !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: .08em;
+}
+table#psPriceMatrix tr.subheading td:first-child { color: var(--Text) !important; }
+table#psPriceMatrix td:first-child { color: var(--Brand-Primary) !important; font-weight: 700 !important; padding-left: 14px !important; }
+table#psPriceMatrix td { color: var(--Text-Light); }
+table#psPriceMatrix td.price { color: var(--Brand-Primary) !important; font-weight: 900 !important; }
+table#psPriceMatrix td img { height: auto !important; max-height: 26px; max-width: 120px; width: auto; display: block; }
+table#psPriceMatrix td img[src$="/558.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/558.png"); }
+table#psPriceMatrix td img[src$="/566.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/566.png"); }
+table#psPriceMatrix td img[src$="/568.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/568.png"); }
+table#psPriceMatrix td img[src$="/580.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/580.png"); }
+table#psPriceMatrix td img[src$="/608.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/608.png"); }
+table#psPriceMatrix td img[src$="/613.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/613.png"); }
+table#psPriceMatrix td img[src$="/624.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/624.png"); }
+table#psPriceMatrix td img[src$="/631.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/631.png"); }
+table#psPriceMatrix td img[src$="/636.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/636.png"); }
+table#psPriceMatrix td img[src$="/638.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/638.png"); }
+table#psPriceMatrix td img[src$="/644.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/644.png"); }
+table#psPriceMatrix td img[src$="/648.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/648.png"); }
+table#psPriceMatrix td img[src$="/681.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/681.png"); }
+table#psPriceMatrix td img[src$="/712.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/712.png"); }
+table#psPriceMatrix td img[src$="/2470.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2470.png"); }
+table#psPriceMatrix td img[src$="/2616.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2616.png"); }
+table#psPriceMatrix td img[src$="/2617.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2617.png"); }
+table#psPriceMatrix td img[src$="/578.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/578.png"); }
+table#psPriceMatrix td img[src$="/582.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/582.png"); }
+table#psPriceMatrix td img[src$="/696.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/696.png"); }
+table#psPriceMatrix td img[src$="/664.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/664.png"); }
+table#psPriceMatrix td img[src$="/2440.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2440.png"); }
+table#psPriceMatrix td img[src$="/2355.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2355.png"); }
+table#psPriceMatrix td img[src$="/2370.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/2370.png"); }
+table#psPriceMatrix td img[src$="/565.jpg"] { content: url("https://ttcm.s3.amazonaws.com/Images/Vendors/565.png"); }
+
+
+/* port table: same width as the map above it; year arrows as navy chevrons */
+table#psPriceMatrix { width: 900px; max-width: 100%; }
+table#psPriceMatrix th.arrow img { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M6.5 1l-5 5 5 5' fill='none' stroke='%23001b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); width: 8px !important; height: 12px !important; padding: 4px; margin-top: 4px; }
+table#psPriceMatrix th.arrow.right img { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1l5 5-5 5' fill='none' stroke='%23001b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+/* advanced search: a little air between checkbox and label */
+#asCriteriaMainPanel ul input[type=checkbox] { margin: 0 6px 0 0; vertical-align: -2px; }
+[id|=psTxt].hover, [id|=psTxt].default { fill: var(--Brand-Accent) !important; }
