@@ -2537,3 +2537,14 @@ table#psPriceMatrix th.arrow.right img { content: url("data:image/svg+xml,%3Csvg
 }
 #asCriteriaMainPanel section.top label.From, #asCriteriaMainPanel section.top label.to { margin-right: 6px !important; }
 #asSortBy label select { margin-left: 8px; }
+
+/* Search panel on cruise pages: the sitewide dropdown rule names
+   #cdTopDiv, which outranked the panel's own rule - the white select
+   background covered the labels (WHERE, PORT, ...) and the chevron sat
+   2px off. Same values as the results page, at ID strength. */
+#cdTopDiv .lfTopDiv .lfSelectCriteria select,
+#cdTopDiv .lfTopDiv .lfResidency select,
+#cdTopDiv .lfTopDiv .lfPromoCode input[type=text] {
+    background-color: transparent !important;
+    background-position: right 14px center !important;
+}
