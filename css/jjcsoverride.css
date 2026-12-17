@@ -2138,8 +2138,7 @@ div.zzSpecialOffer div.code { margin-top: 14px; font-size: 11px !important; colo
    - Logo sits in one slot under the photo, left-aligned with it. Logos are
      sized by shape so they look about the same size: wide, short marks get
      more width, tall/stacked marks more height (by CB vendor id).
-   - Phones: CB hides the photo; show it full width at the top of the card
-     with the logo under it. 600-767: photo left, details right.
+   - Up to 767px the photo stays hidden, as CB (and Jason) had it.
    ===================================================================== */
 .crShipImage > img.ship { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: var(--radius-card); }
 .crShipImage { margin: 0 !important; text-align: left !important; }
@@ -2174,18 +2173,11 @@ div.zzSpecialOffer div.code { margin-top: 14px; font-size: 11px !important; colo
     .crShipImage img.vlogo { margin-top: 14px !important; }
     div.crCruiseBox { margin-left: calc(31% + 20px) !important; }
 }
-/* 600-767: photo left, details right (CB stacks them and hides the photo) */
-@media only screen and (min-width: 600px) and (max-width: 767px) {
-    .crShipImage { float: left !important; width: 38% !important; }
-    .crShipImage > img.ship { display: block !important; }
-    div.crCruiseBox { margin-left: calc(38% + 20px) !important; }
-    .crShipImage img.vlogo { margin-top: 12px !important; }
-}
-/* phones: photo full width at the top, logo under it */
-@media only screen and (max-width: 599px) {
-    .crShipImage { float: none !important; width: auto !important; }
-    .crShipImage > img.ship { display: block !important; }
-    .crShipImage img.vlogo { margin: 12px 0 10px !important; max-height: 28px !important; }
+/* phones/small tablets: photo stays hidden (Jason's call), logo heads the
+   card; the photo rule above would otherwise override CB's hide */
+@media only screen and (max-width: 767px) {
+    .crShipImage > img.ship { display: none !important; }
+    .crShipImage img.vlogo { margin: 0 0 8px !important; max-height: 28px !important; }
     .crShipImage img.vlogo:is([src$="/636.png"], [src$="/624.png"], [src$="/648.png"], [src$="/565.png"]) { max-height: 20px !important; }
     .crShipImage img.vlogo:is([src$="/644.png"], [src$="/578.png"], [src$="/631.png"], [src$="/664.png"], [src$="/2616.png"], [src$="/582.png"], [src$="/2440.png"]) { max-height: 38px !important; }
     .crShipImage img.vlogo:is([src$="/580.png"], [src$="/608.png"]) { max-height: 33px !important; }
