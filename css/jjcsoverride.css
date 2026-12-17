@@ -1805,3 +1805,35 @@ iframe.zzCustHdrFrame, iframe.zzCustFtrFrame { display: block; }
     font-style: italic;
 }
 #cdItinDetails tr.top td.day { vertical-align: middle; }
+
+/* Tablet widths: CB puts the fields two per row, which broke the stacked
+   card's borders. Lay them out as a proper 2-column card instead. */
+@media only screen and (min-width: 600px) and (max-width: 1023px) {
+    .lfSelectCriteria { display: grid; grid-template-columns: 1fr 1fr; }
+    .lfSelectCriteria > h2 { grid-column: 1 / -1; }
+    .lfSelectCriteria > div[class^="lf"] {
+        width: auto !important;
+        float: none !important;
+        border: none !important;
+        border-right: 1px solid var(--Border) !important;
+        border-bottom: 1px solid var(--Border) !important;
+        border-radius: 0 !important;
+    }
+    .lfSelectCriteria > div.lfDestination,
+    .lfSelectCriteria > div.lfCruiseline,
+    .lfSelectCriteria > div.lfDate { border-left: 1px solid var(--Border) !important; }
+    .lfSelectCriteria > div.lfDestination,
+    .lfSelectCriteria > div.lfPort { border-top: 1px solid var(--Border) !important; }
+    .lfSelectCriteria > div.lfDestination { border-top-left-radius: var(--radius-card) !important; }
+    .lfSelectCriteria > div.lfPort { border-top-right-radius: var(--radius-card) !important; }
+    .lfSelectCriteria > div.lfDate { border-bottom-left-radius: var(--radius-card) !important; }
+    .lfSelectCriteria > div.lfDays { border-bottom-right-radius: var(--radius-card) !important; }
+    .lfSelectCriteria > .lfDate::after { display: none; }
+}
+
+/* Selected row: soft navy tint instead of a bright blue ring */
+.lfSelectCriteria > div[class^="lf"]:focus-within,
+.lfResidency:focus-within, .lfPromoCode:focus-within {
+    box-shadow: none !important;
+    background-color: var(--Tint-Navy) !important;
+}
