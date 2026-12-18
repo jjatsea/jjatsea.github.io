@@ -1910,6 +1910,13 @@ nav#crSearchPanel .lfBestDealBox div.overlay[style*="block"] { display: block !i
 @media screen and (min-width: 768px) {
     nav#crSearchPanel.lfTopDiv > form { display: flex !important; }
 }
+/* Phones/small tablets: search panel starts collapsed under the "Cruise
+   Search" button so results show first. CB's button runs jQuery slideToggle,
+   which opens it with an inline display:block (kept as our flex column). */
+@media screen and (max-width: 767px) {
+    nav#crSearchPanel.lfTopDiv > form:not([style*="display"]) { display: none; }
+    nav#crSearchPanel.lfTopDiv > form[style*="display: block"] { display: flex !important; }
+}
 
 /* The panel's two section headings: one style, same left edge, same gap
    below (they were identical type but sat 1px apart and spaced differently) */
