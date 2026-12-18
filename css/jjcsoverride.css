@@ -1642,6 +1642,8 @@ select:focus {
 .lfResidency, .lfPromoCode { border-radius: var(--radius-card); }
 .lfResidency { margin-top: 12px !important; }
 .lfPromoCode { margin-top: 10px !important; }
+/* Contain the floated Month/Length row so the gap before "Find the best deal" is real; top padding matches the sides */
+.lfSelectCriteria { display: flow-root; padding-top: 8px !important; }
 
 /* labels, like WHERE / CRUISE LINE on the site */
 .lfDestination::before { content: "Where"; }
@@ -2404,6 +2406,16 @@ div.crCompareLink:has(input:checked) a:hover { background: var(--Brand-Secondary
 }
 #asDestination > div { background: #fff; border: 1px solid var(--Border); border-radius: var(--radius-card); }
 #asDestination ul { border: none !important; }
+/* CB floats this heading into a left column; put it on top like the other section labels */
+#asDestination h2 { float: none !important; width: auto !important; }
+/* CB sizes the four lists with fixed widths that stop short of the destination box; a grid makes them fill the same width */
+@media only screen and (min-width: 600px) {
+    #asCriteriaMainPanel section.main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+    #asCriteriaMainPanel section.main > div { float: none !important; width: auto !important; max-width: none !important; margin: 0 !important; }
+}
+@media only screen and (min-width: 1024px) {
+    #asCriteriaMainPanel section.main { grid-template-columns: 1fr .75fr 1fr 1fr; }
+}
 #asCriteriaMainPanel ul > li { padding: 2px 0; line-height: 1.45; }
 #asCriteriaMainPanel ul > li:first-child { font-weight: 700 !important; text-transform: none !important; }
 #asCriteriaMainPanel ul > li.selected { color: var(--Brand-Primary) !important; font-weight: 700; }
