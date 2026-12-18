@@ -141,11 +141,11 @@ button{
 
  button:hover{
     background: #1640d6;
-    color: #ff90c2;
+    color: #fff;
 }
  button.pending{
      background-color: #1640d6;
-     color: #ff90c2;
+     color: #fff;
 }
  .zzCloseButton {
      background-color:#224273;
@@ -1255,7 +1255,7 @@ div.pmCreditCardForm .required {
     font-weight: 900;
     padding: 8px 26px !important;
 }
-.ui-dialog .ui-dialog-buttonpane .ui-button:hover { background: var(--Brand-Tertiary) !important; color: #fff !important; }
+.ui-dialog .ui-dialog-buttonpane .ui-button:hover { background: var(--Brand-Secondary) !important; color: #fff !important; }
 
 /* Listing badges (shown on phones): "Special Bonus" was mustard yellow,
    "Gratuities" stock blue */
@@ -1448,7 +1448,7 @@ div.pmCreditCardForm .required {
 #cdTabArea > ul li.bookNow:hover {
     background-color: var(--Brand-Secondary) !important;
     border-color: var(--Brand-Secondary) !important;
-    color: var(--Brand-Accent) !important;
+    color: #fff !important;
 }
 /* Tabs as a real row (they were inline text, so "Book Now" broke across two
    lines when the row ran out of room); Book Now sits at the right end */
@@ -1702,7 +1702,7 @@ select:focus {
     text-transform: none !important;
     letter-spacing: 0;
 }
-.lfButtonBox button.zwSearchButton:hover { background-color: var(--Brand-Secondary) !important; }
+.lfButtonBox button.zwSearchButton:hover { background-color: var(--Brand-Accent) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23001b79' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20'/%3E%3C/svg%3E") !important; color: var(--Brand-Primary) !important; }
 
 /* Results header as a toolbar card lined up with the panel's top edge */
 @media only screen and (min-width: 1024px) {
@@ -2272,7 +2272,9 @@ div.crCompareLink:has(input:checked) a::after {
     border-radius: 11px; background: var(--Brand-Accent);
     font-size: 13px; font-weight: 900; color: var(--Brand-Primary);
 }
-div.crCompareLink:has(input:checked) a:hover { background: var(--Brand-Secondary); }
+div.crCompareLink:has(input:checked) a:hover { background: var(--Brand-Accent); }
+div.crCompareLink:has(input:checked) a:hover::before { color: var(--Brand-Primary); }
+div.crCompareLink:has(input:checked) a:hover::after { background: var(--Brand-Primary); color: #fff; }
 
 
 /* =====================================================================
@@ -2445,7 +2447,7 @@ div.crCompareLink:has(input:checked) a:hover { background: var(--Brand-Secondary
     padding: 13px 0 13px 22px !important; font-size: 15px !important; font-weight: 600 !important;
     text-transform: none !important; letter-spacing: 0;
 }
-#asButtonBox button.asSearchButton:hover { background-color: var(--Brand-Secondary) !important; }
+#asButtonBox button.asSearchButton:hover { background-color: var(--Brand-Accent) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23001b79' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20'/%3E%3C/svg%3E") !important; color: var(--Brand-Primary) !important; }
 #asButtonBox button.asSearchButton:focus:not(:focus-visible) { outline: none !important; }
 #asButtonBox button.asSearchButton:focus-visible { outline: 2px solid var(--Brand-Primary) !important; outline-offset: 2px; }
 
